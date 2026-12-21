@@ -1,0 +1,13 @@
+interface:
+  display_name: Research
+  short_description: Research from high-trust sources
+  default_prompt: Use $research to help with research.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

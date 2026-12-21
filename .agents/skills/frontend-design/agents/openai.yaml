@@ -1,0 +1,13 @@
+interface:
+  display_name: Anthropic Frontend Design
+  short_description: Create distinctive, intentional visual interfaces
+  default_prompt: Use $frontend-design to design a distinctive responsive frontend.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

@@ -1,0 +1,13 @@
+interface:
+  display_name: Better Icons
+  short_description: Find consistent icons and integrate verified SVGs
+  default_prompt: Use $better-icons to choose and add consistent icons to my project.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

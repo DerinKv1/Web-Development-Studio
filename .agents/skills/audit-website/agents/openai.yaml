@@ -1,0 +1,14 @@
+interface:
+  display_name: Audit Website
+  short_description: Audit website quality and verify targeted fixes
+  default_prompt: Use $audit-website to audit my website and prioritize actionable
+    fixes.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

@@ -1,0 +1,14 @@
+interface:
+  display_name: React Best Practices
+  short_description: Optimize React and Next.js performance
+  default_prompt: Use $vercel-react-best-practices to review my React app for performance
+    bottlenecks.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

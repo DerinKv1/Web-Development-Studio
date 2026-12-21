@@ -1,0 +1,13 @@
+interface:
+  display_name: React Three Fiber
+  short_description: Build interactive React and Three.js scenes
+  default_prompt: Use $react-three-fiber to build an accessible, responsive 3D scene.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

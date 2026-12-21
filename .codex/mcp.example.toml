@@ -1,0 +1,4 @@
+# OPTIONAL example only; not auto-loaded. Add approved entries to actual config.
+[mcp_servers.openaiDeveloperDocs]
+url = "https://developers.openai.com/mcp"
+# Other services: consult MCP_REGISTRY.md and current official setup. Do not put credentials here.

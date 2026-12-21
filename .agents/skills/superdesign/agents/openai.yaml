@@ -1,0 +1,14 @@
+interface:
+  display_name: Superdesign
+  short_description: Design and iterate UI with Superdesign workflows
+  default_prompt: Use $superdesign to improve this interface using my existing design
+    system.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

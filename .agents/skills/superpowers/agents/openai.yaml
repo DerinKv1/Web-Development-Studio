@@ -1,0 +1,14 @@
+interface:
+  display_name: Superpowers
+  short_description: Plan, build, debug and verify software in ChatGPT
+  default_prompt: Use $superpowers to plan, implement, review, and verify this software
+    task.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

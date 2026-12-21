@@ -1,0 +1,13 @@
+interface:
+  display_name: Implement Spec
+  short_description: Implement the result of /to-spec and /to-tickets in code.
+  default_prompt: Use $implement-spec to help with implement spec.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  allow_implicit_invocation: false
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas

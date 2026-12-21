@@ -1,0 +1,14 @@
+interface:
+  display_name: Diagnosing Bugs
+  short_description: Reproduce, minimize, test hypotheses, and prove root causes
+  default_prompt: Use $diagnosing-bugs to investigate this problem with a tight feedback
+    loop and evidence-backed root cause.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

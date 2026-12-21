@@ -1,0 +1,14 @@
+interface:
+  display_name: Test-Driven Development
+  short_description: Build one verified behavior at a time with red-green-refactor
+  default_prompt: Use $tdd to implement this change test-first through durable public
+    seams.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

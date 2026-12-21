@@ -1,0 +1,14 @@
+interface:
+  display_name: Web App Testing
+  short_description: Verify web behavior with tests and browser evidence
+  default_prompt: Use $webapp-testing to reproduce this web-app issue, collect evidence,
+    and verify the smallest relevant test.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

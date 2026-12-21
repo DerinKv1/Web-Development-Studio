@@ -1,0 +1,13 @@
+interface:
+  display_name: Find Skills
+  short_description: İşine uygun becerileri bul, karşılaştır ve kur
+  default_prompt: $find-skills ile SEO denetimi için uygun becerileri bul ve karşılaştır.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

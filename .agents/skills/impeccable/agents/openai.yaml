@@ -1,0 +1,13 @@
+interface:
+  display_name: Impeccable Design Workflow
+  short_description: Shape, critique, refine and polish frontend design
+  default_prompt: Use $impeccable to critique and polish an existing frontend.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

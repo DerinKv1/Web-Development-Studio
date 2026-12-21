@@ -1,0 +1,13 @@
+interface:
+  display_name: Retro
+  short_description: Conduct a retrospective on a coding session.
+  default_prompt: Use $retro to help with retro.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  allow_implicit_invocation: false
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas

@@ -1,0 +1,14 @@
+interface:
+  display_name: Liquid Logo
+  short_description: Create and integrate liquid metal logo animations
+  default_prompt: Use $liquid-logo to animate a supplied logo and prepare a tested
+    export.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

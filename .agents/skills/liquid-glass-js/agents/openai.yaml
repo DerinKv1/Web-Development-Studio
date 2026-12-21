@@ -1,0 +1,13 @@
+interface:
+  display_name: Liquid Glass JS
+  short_description: Integrate refractive glass components on the web
+  default_prompt: Use $liquid-glass-js to add glass effects with accessible fallbacks.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

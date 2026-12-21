@@ -1,0 +1,13 @@
+interface:
+  display_name: API Design Principles
+  short_description: Design consistent REST and GraphQL contracts
+  default_prompt: Use $api-design-principles to design the API contract for my application.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

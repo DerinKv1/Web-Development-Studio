@@ -1,0 +1,14 @@
+interface:
+  display_name: Supabase Development
+  short_description: Build and secure Supabase and PostgreSQL systems
+  default_prompt: Use $supabase-development to review or implement this Supabase change,
+    verify current documentation, and test its database and RLS impact safely.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true
