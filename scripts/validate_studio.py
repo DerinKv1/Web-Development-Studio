@@ -19,7 +19,7 @@ assert names=={x.parent.name for x in (root/".agents/skills").glob("*/SKILL.md")
 for p in (root/".codex").rglob("*.toml"): tomllib.loads(p.read_text())
 manifest=json.loads((root/"MANIFEST.json").read_text());check(manifest["files"],root)
 route=json.loads((root/"ROLE_SKILL_MAP.json").read_text())
-assert route["version"]=="1.4.1" and route["source_skill_version"]==lock["version"]=="1.4.1"
+assert route["version"]=="1.4.2" and route["source_skill_version"]==lock["version"]=="1.4.1"
 roles={r["role_id"]:r for r in route["roles"]}
 actual={p.stem for p in (root/".codex/agents").glob("*.toml")}
 assert set(roles)==actual|{"lead"}
@@ -46,7 +46,7 @@ assert "$superpowers" in (root/"agents/lead/AGENT.md").read_text()
 assert "$superpowers" in routing
 assert "Superpowers" in (root/"PROJECT_INSTRUCTIONS.md").read_text()
 assert "$superpowers" in (root/"CHATGPT_KNOWLEDGE.md").read_text()
-assert manifest["version"]=="1.4.1"
+assert manifest["version"]=="1.4.2"
 actual_files={p.relative_to(root).as_posix() for p in root.rglob("*") if p.is_file() and ".git" not in p.relative_to(root).parts and "__pycache__" not in p.relative_to(root).parts}
 assert actual_files=={e["path"] for e in manifest["files"]}|{"MANIFEST.json"}
 print(f"PASS: {len(roles)} role contracts and aligned skill pools; all role skill names bundled.")
@@ -71,3 +71,6 @@ print(f"PASS: {len(roles)} Antigravity native definitions; selective skill routi
 
 assert "apple-design" in names
 assert all("apple-design" in roles[r]["conditional"] for r in roles if r in {"ui_ux_designer","frontend_developer","frontend_engineer","qa_engineer","qa_security","motion_designer"})
+
+assert all(r["antigravity_effort_target"]=="medium" and r["antigravity_preferred_model"]==("Gemini Neon" if rid=="lead" else "Gemini Carbon" if rid in {"product_manager","software_architect"} else "Gemini Helium") for rid,r in roles.items())
+print("PASS: Antigravity current model targets and native tiers; live resolution not tested.")

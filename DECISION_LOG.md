@@ -26,3 +26,6 @@ D14 | 2026-12-21 | Superpowers explicitly routed to Lead as conditional alternat
 
 ## v1.4.1
 - User requested apple-design integration. Added MIT plugin bundle at pinned commit eb3fb3a0dccdd957c53a48a28c258cd9163d942b; Apple-owned full HIG texts excluded. Conditional routing for UI, frontend, QA and motion. Original plugins and model tiers preserved; runtime test pending.
+
+## v1.4.2
+- Updated Antigravity policy based on official current model catalog. Neon/Orchestrator Lead, Carbon management target, Helium execution and Hydrogen fallback; native tier-only YAML preserved. Medium Fast/Standard; High/Extra for justified risk. No new billing or runtime activation implied.

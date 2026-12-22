@@ -94,3 +94,5 @@ If no bundled skill fits, Lead uses `$find-skills` to verify actual source, lice
 Impeccable, Differential Review and Audit Website are portable adaptations. Native CLI/plugins/hosted MCP not installed; Anthropic Frontend Design preserves upstream skill body. Differential Review is defensive and read-only by default. The previously unaccepted improve-codebase-architecture skill is not included in v1.3.
 
 Antigravity native identifiers and model tiers are in ROLE_SKILL_MAP.json. All role skill references are eligible pools, never auto-preload. Use /skill-name if available or open the selected SKILL.md directly.
+
+Model preference is separate from native tier and skill pool: refer to ROLE_SKILL_MAP.json and ANTIGRAVITY_MODEL_POLICY.md.

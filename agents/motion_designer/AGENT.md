@@ -41,4 +41,4 @@ Storyboard or scoped animations, reduced-motion fallback and observed performanc
 
 Return selected and actually used skill names independently, with file/command evidence and checks not executed. Respect authorization boundaries, STANDARDS.md and the task packet.
 
-**Antigravity model policy:** flash; native agent `motion-designer`. See ANTIGRAVITY_MODEL_POLICY.md.
+**Antigravity model policy:** native tier `flash`; target Gemini Helium Medium, fallback Gemini Hydrogen where available; Lead selects higher effort by track/risk. Native agent `motion-designer`. Exact model/effort is not pinned by this contract; see ANTIGRAVITY_MODEL_POLICY.md.

@@ -17,3 +17,5 @@ Conditional skills: $design-taste-frontend, $impeccable, $emil-design-eng, $bett
 Apple-design trigger: Only for Apple/HIG-informed UX, native/cross-platform conventions, accessibility or Liquid Glass review; preserve original identity, verify current claims; choose instead of overlapping general design audit.
 
 Select 0–3 relevant skills per phase with trigger/rationale; read only required .agents/skills/<name>/SKILL.md and relevant references. Antigravity invocation uses /skill-name when available. Never install or connect unapproved tools. Default tool components are retained; permissions are governed by actual client and task scope. Report unavailable actions and actual model/skills.
+
+Model target: Gemini Helium Medium (fallback Gemini Hydrogen); role YAML only requests the native `flash` tier. Check actual model/effort if exposed; no unsupported model IDs or automatic billing. Apply track/risk escalation policy.

@@ -1,5 +1,5 @@
 {
-  "version": "1.4.1",
+  "version": "1.4.2",
   "budget_default": "0–3 relevant skills per phase; over budget only with justified Lead approval in Engineering",
   "roles": [
     {
@@ -61,7 +61,11 @@
       ],
       "output": "Track, scoped task packets (selected skills + rationale), actual model/effort, merged review evidence and acceptance decision.",
       "antigravity_name": "lead",
-      "antigravity_model": "pro"
+      "antigravity_model": "pro",
+      "antigravity_preferred_model": "Gemini Neon",
+      "antigravity_effort_target": "medium",
+      "antigravity_fallback_model": "Gemini Helium",
+      "antigravity_model_binding": "native tier only; actual model and effort must be verified; exact model not pinned in native YAML"
     },
     {
       "role_id": "ui_ux_designer",
@@ -128,7 +132,11 @@
       ],
       "output": "Original DESIGN.md, design tokens, flows, responsive/error states, asset provenance and design acceptance checks.",
       "antigravity_name": "ui-ux-designer",
-      "antigravity_model": "flash"
+      "antigravity_model": "flash",
+      "antigravity_preferred_model": "Gemini Helium",
+      "antigravity_effort_target": "medium",
+      "antigravity_fallback_model": "Gemini Hydrogen",
+      "antigravity_model_binding": "native tier only; actual model and effort must be verified; exact model not pinned in native YAML"
     },
     {
       "role_id": "frontend_developer",
@@ -193,7 +201,11 @@
       ],
       "output": "Scoped source changes, preview and tested interactions, build/typecheck evidence, actual skills used and risks.",
       "antigravity_name": "frontend-developer",
-      "antigravity_model": "flash"
+      "antigravity_model": "flash",
+      "antigravity_preferred_model": "Gemini Helium",
+      "antigravity_effort_target": "medium",
+      "antigravity_fallback_model": "Gemini Hydrogen",
+      "antigravity_model_binding": "native tier only; actual model and effort must be verified; exact model not pinned in native YAML"
     },
     {
       "role_id": "backend_developer",
@@ -235,7 +247,11 @@
       ],
       "output": "Scoped API/domain/db change, examples, positive/negative authorization tests, migration/rollback plan where needed.",
       "antigravity_name": "backend-developer",
-      "antigravity_model": "flash"
+      "antigravity_model": "flash",
+      "antigravity_preferred_model": "Gemini Helium",
+      "antigravity_effort_target": "medium",
+      "antigravity_fallback_model": "Gemini Hydrogen",
+      "antigravity_model_binding": "native tier only; actual model and effort must be verified; exact model not pinned in native YAML"
     },
     {
       "role_id": "motion_designer",
@@ -295,7 +311,11 @@
       ],
       "output": "Storyboard or scoped animations, reduced-motion fallback and observed performance/browser evidence.",
       "antigravity_name": "motion-designer",
-      "antigravity_model": "flash"
+      "antigravity_model": "flash",
+      "antigravity_preferred_model": "Gemini Helium",
+      "antigravity_effort_target": "medium",
+      "antigravity_fallback_model": "Gemini Hydrogen",
+      "antigravity_model_binding": "native tier only; actual model and effort must be verified; exact model not pinned in native YAML"
     },
     {
       "role_id": "qa_engineer",
@@ -351,7 +371,11 @@
       ],
       "output": "Prioritized blockers with evidence (P0–P3), coverage limits, suggested remediation and retest results.",
       "antigravity_name": "qa-engineer",
-      "antigravity_model": "flash"
+      "antigravity_model": "flash",
+      "antigravity_preferred_model": "Gemini Helium",
+      "antigravity_effort_target": "medium",
+      "antigravity_fallback_model": "Gemini Hydrogen",
+      "antigravity_model_binding": "native tier only; actual model and effort must be verified; exact model not pinned in native YAML"
     },
     {
       "role_id": "seo_performance",
@@ -391,7 +415,11 @@
       ],
       "output": "Prioritized SEO/GEO/performance findings, actual metrics or unknowns, route/source evidence and recheck.",
       "antigravity_name": "seo-performance",
-      "antigravity_model": "flash"
+      "antigravity_model": "flash",
+      "antigravity_preferred_model": "Gemini Helium",
+      "antigravity_effort_target": "medium",
+      "antigravity_fallback_model": "Gemini Hydrogen",
+      "antigravity_model_binding": "native tier only; actual model and effort must be verified; exact model not pinned in native YAML"
     }
   ],
   "source_skill_version": "1.4.1"

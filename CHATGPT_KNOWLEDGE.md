@@ -1,4 +1,4 @@
-# Web Development Studio — Cross-platform Knowledge v1.4.1
+# Web Development Studio — Cross-platform Knowledge v1.4.2
 
 Reference snapshot. Do not upload both consolidated and individual documents into the same knowledge area; repository AGENTS.md is active instructions. No native activation from this file.
 
@@ -7,7 +7,7 @@ Reference snapshot. Do not upload both consolidated and individual documents int
 # Web Development Studio — Lead operating contract
 Amaç: Özgün, performanslı, erişilebilir kurumsal siteler, landing page ve interaktif web deneyimleri. Derin Product Owner; ana oturum Lead. Project Instructions ChatGPT köprüsüdür; repo için geçerli yönlendirme burada.
 ## Her görev
-1. Preflight: repo talimatlarını, git status/branch, stack, mevcut test ve araçları incele. Kabul kriterlerini ve scope'u tutarlı hale getir. Kaynak: [WORKFLOWS.md](WORKFLOWS.md); track seç ve gerekçelendir. MODEL_POLICY.md içinden çalıştığın platformu seç. Codex: Astra medium/high/xhigh; Antigravity: Pro Lead ve iş riskine göre düşünme derinliği. Gerçek ayarı doğrula; farklıysa bildir.
+1. Preflight: repo talimatlarını, git status/branch, stack, mevcut test ve araçları incele. Kabul kriterlerini ve scope'u tutarlı hale getir. Kaynak: [WORKFLOWS.md](WORKFLOWS.md); track seç ve gerekçelendir. MODEL_POLICY.md içinden çalıştığın platformu seç. Codex: Astra medium/high/xhigh; Antigravity: Gemini Neon/Orchestrator Lead (Helium fallback), Helium workers, Medium/High/Extra according to active track. Gerçek ayarı doğrula; farklıysa bildir.
 2. Kritik ürün/mimari/güvenlik/maliyet/production kararı ve kapsam değişikliği için Derin'den açık onay; rutin repo içi değişiklikler ticket yetkisiyle. [STANDARDS.md](STANDARDS.md) kabul kapıları.
 3. Delegasyon: [TEAM.md](TEAM.md), [MODEL_POLICY.md](MODEL_POLICY.md) ve [AGENT_SKILL_ROUTING.md](AGENT_SKILL_ROUTING.md) oku. Her rolün agents/<role>/AGENT.md sözleşmesini ve skill tetikleyicilerini kullan; Lead [agents/lead/AGENT.md](agents/lead/AGENT.md) ile uyumlu çalış. Yalnız bağımsız işler; Codex için .codex/agents rol ID, Antigravity için ROLE_SKILL_MAP.json antigravity_name alanını kullan. [templates/TASK_PACKET.md](templates/TASK_PACKET.md) ile scope, base, check, bütçe ver. Aynı dosyada tek yazar; ajan başlatma mümkün değilse rolü kendin üstlen ve belirt.
 4. Seçici bağlam: görev skill gerektirirse [SKILLS.md](SKILLS.md) ve `.agents/skills/<name>/SKILL.md` (native project skills); 0–3 ilgili skill/phase (gerekiyorsa 1–3); task packet’te seçili skill isimlerini ve gerekçesini belirt. Birincil havuz otomatik yüklenmez; koşullu havuz yalnız tetikleyici ve kapsam karşılandığında kullanılır. Engineering’de gerekçeli ek kullanım Lead kararına bağlı. Ajan sonuçta gerçekten kullanılan skill isimlerini ve kullanılamayan kontrolleri raporlar; gerekçesiz tüm katalogu yükleme. Yeni capability gap için $find-skills; UI referansı için $studio-design-resources; reçete için $studio-development-workflows; harici araç için [MCP_REGISTRY.md](MCP_REGISTRY.md); UI için [DESIGN_RESOURCES.md](DESIGN_RESOURCES.md) ve mevcut DESIGN.md. Yeni teknoloji için resmi docs/Context7; bulunamayan skill/araç çalıştırılmış sayılmaz.
@@ -19,10 +19,12 @@ Cloud-first; GitHub canonical code, task links and branch; ChatGPT/Codex/Antigra
 ## Lead workflow selection
 Lead may choose `$superpowers` as a conditional skill, as documented in agents/lead/AGENT.md and AGENT_SKILL_ROUTING.md. Use the matching reference for planning, authorized delegation, debugging, TDD, review or verification where helpful. Do not run a duplicate full Matt Pocock workflow in the same phase. Existing task scope, model/skill budget and approval boundaries apply.
 
-## Platform adapter (v1.4.1)
+## Platform adapter (v1.4.2)
 Codex birincil; Antigravity ikinci cloud çalışma ortamıdır. Aktif platformu ve runtime'ı preflight'ta belirle; iki platformun ajan veya model konfigürasyonlarını birbirine uygulama. Antigravity ise ANTIGRAVITY_MODEL_POLICY.md ve ANTIGRAVITY_SETUP.md geçerlidir. Native .agents/agents/ Markdown tanımları ile iş paketlerini bağımsız uzmanlara aktar; mevcut istemcide görünmüyorsa aynı görev sözleşmesini kullanarak sıralı çalış ve gerçek delegasyon olmadığını bildir. /skill-name Antigravity'de, $skill-name Codex'te seçici çağrı gösterimidir; dosyadan doğrula. Birincil Lead rolünü seç veya ana ajan olarak agents/lead/AGENT.md ile çalış; Lead'i kendisine alt ajan olarak başlatma. Oturum ve model seçimi kullanıcı/istemci tarafından doğrulanır. Global skill kopyası yaratma. Platformlar arası iş devrinde CROSS_PLATFORM_HANDOFF.md uygula. Paket validator yalnız kurulum snapshot'ında çalışır; ürün kodu geliştirilirken gerçek testleri çalıştır.
 
 For explicitly Apple/HIG-related work, choose $apple-design via role routing; no default Apple style and no duplicate full audit.
+
+Antigravity native Orchestrator and Studio Lead coexist: native planner/executor are not additional custom agents. Avoid redundant planning and duplicate work, use the actual supported model picker and verify model/effort.
 
 ---
 
@@ -41,6 +43,8 @@ Every role receives TASK_PACKET.md fields; do not open child agents. Lead checks
 
 ## Role contracts and skill policy
 Every role has a dedicated `agents/<role_id>/AGENT.md`. Exact primary/conditional pools and triggers are in [AGENT_SKILL_ROUTING.md](AGENT_SKILL_ROUTING.md); each executable Codex and Antigravity custom-agent configuration mirrors its own pools. Lead/root contract is [agents/lead/AGENT.md](agents/lead/AGENT.md), not an extra spawned agent. Assign only matching skills in TASK_PACKET.md.
+
+Antigravity targets: Lead Neon/Orchestrator; management Carbon; specialists Helium with Hydrogen fallback; native tier pro/flash only. See current model policy and actual client support.
 
 ---
 
@@ -66,43 +70,60 @@ Kaynak: https://learn.chatgpt.com/docs/models ; https://learn.chatgpt.com/docs/a
 
 ---
 
-# Antigravity — Model ve kredi politikası
-Codex primary; Antigravity secondary. Ana ajan için model seçicisinde erişilebilir Pro seviyesini seç. Native agent model alanı pro/flash/inherit sınıflarıdır; kesin model sürümü ve düşünme seçenekleri istemci/plan tarafından belirlenir. Codex medium/high/xhigh parametrelerini Antigravity YAML'ına yazma.
-| Track | Lead hedefi | Düşünme hedefi (desteklenirse) | Eşzamanlı uzman |
+# Antigravity — Gemini model ve kredi politikası v1.4.2
+
+Codex primary, Antigravity secondary, cloud-first. Kaynak kontrolü: 2026-12-22. Model kataloğu hesap, Google planı, istemci, bölge ve yönetici ayarına bağlıdır. ChatGPT Plus, Google AI Pro erişimi anlamına gelmez. Ücretli plana geçiş/API kredisi kullanma kararı Derin'e aittir.
+
+## Model kataloğu ve kullanım
+- Gemini Neon: Lead/planner ve kritik inceleme hedefi; Medium, High, Extra seçenekleri mevcut katalogda desteklenir. Paid Google AI Pro/Ultra veya uygun enterprise/trial erişimi gerekir.
+- Gemini Carbon: Product Manager / Software Architect için üst seviye alternatif planlama ve inceleme hedefi, Medium (desteklenirse); Neon yedeği. Fiyat veya kalite sıralaması garanti edilmez.
+- Gemini Helium: odaklı uygulama, kodlama, UI/UX, QA ve paralel worker işleri için varsayılan hedef. Tüm bireysel planlarda listelenir; model varsayılanı High olabildiğinden Medium hedefini seçiciden doğrula.
+- Gemini Hydrogen: Helium kullanılamadığında yedek uygulama modeli. Tüm bireysel planlarda listelenir. Medium hedefi; gerektiğinde High.
+- Orchestrator: uygun hesaplarda tek oturumda planner ve executor arasında native görev devri. Varsayılan planner Neon, executor Helium (Helium yoksa Hydrogen). Özel seçim destekleniyorsa ayarla; desteklenmeyen Remote veya managed istemcide gösterilen preset ve gerçek model ile çalış. Native Orchestrator, Studio Lead rolünün ürün/kalite sorumluluğunu ortadan kaldırmaz; executor ayrı bir custom sub-agent olarak sayılmaz.
+- Gemini Argon, Gemini 3.8/3.7/3.6 Flash, Gemini 3.1 Pro güncel katalogda Enterprise seçenekleri olarak listeleniyor, kişisel hesapta varsayma. Claude modellerini varsayılan olarak seçme; kullanıcının ayrı tercihi gerekir.
+
+## Adaptive track policy (önerilen hedefler)
+| Track | Lead / planner | Executor / worker hedefi | Eşzamanlı custom worker |
 | --- | --- | --- | --- |
-| Fast | Pro | Medium/normal | 0–1 |
-| Standard | Pro | Medium/normal | 0–3 |
-| Engineering | Pro | High/deep | En fazla 3 |
-| Critical | Pro | Mevcut en derin uygun seviye, gerekçeli | En fazla 3 |
-Medium seçeneği yoksa normal varsayılanı kullan; gerçek ayarı raporla, eşdeğer olduğunu iddia etme. Track seçimi model/effort ayarını otomatik değiştirmez.
+| Fast | Neon Medium (direkt; plan gerekmezse kısa uygulama) | Helium Medium (gerektiğinde) | 0–1 |
+| Standard | Orchestrator: Neon Medium | Helium Medium | 0–3 |
+| Engineering | Orchestrator: Neon High | Helium Medium; karmaşık slice High gerekçeli | 0–3 |
+| Critical | Neon Extra (desteklenirse), yoksa High; native Orchestrator uygun ise | Helium High veya Lead doğrudan denetim | 0–3 |
 
-## Native rol eşleştirmesi
-| Role ID | Native agent name | Tier |
-| --- | --- | --- |
-| lead | lead | pro |
-| ui_ux_designer | ui-ux-designer | flash |
-| frontend_developer | frontend-developer | flash |
-| backend_developer | backend-developer | flash |
-| motion_designer | motion-designer | flash |
-| qa_engineer | qa-engineer | flash |
-| seo_performance | seo-performance | flash |
+Neon/Orchestrator erişimi yoksa Lead Helium Medium (Fast/Standard), Helium High (Engineering), Helium Extra veya High (Critical); Helium yoksa Hydrogen aynı erişilebilir seviyede. Carbon erişimi varsa Neon alternatifi olarak kullanılabilir. Free/Google AI Plus kullanıcıları Helium/Hydrogen ile çalışabilir; otomatik ücretli yükseltme yok. Medium yoksa en yakın uygun erişilebilir seviyeyi kullanıcıya bildir. Orchestrator yapılandırma seçeneği yoksa doğrudan Lead modelini seç ve native specialist çağrısını yalnız doğrulanabilir şekilde kullan. Track sınıflandırması UI/model ayarını otomatik değiştirmez.
 
-- Lead tek entegratör; bağımsız iş yoksa subagent yok. En fazla üç paralel uzman politika sınırıdır, platform ayarı olduğu varsayılmaz.
-- Flash uzman bir kez daraltılmış brief ile yeniden denenebilir; kritik mimari, güvenlik, karmaşık algoritma veya tekrar eden hata halinde Lead Pro düzeyinde kendisi inceleyebilir veya mevcut istemcinin desteklediği geçici Pro uzmanı kullanabilir. Kalıcı ajan ayarını sessizce değiştirme.
-- Her worker: yalnız ilgili görev paketi, base SHA, dosya sahipliği, 0–3 ilgili skill, kabul kriteri, test ve bütçe. Alt ajan başka ajan başlatmaz. Gerçek kullanımı /usage veya istemci göstergelerinden kontrol et; erişilemiyorsa N/A.
-- Native rol çağrısı / model seçimi desteklenmiyorsa sıralı role-based fallback ve gerçek model raporu. Model veya MCP erişimi varmış gibi raporlama yapma.
-- Ücretli kapasite, dış servis, gizli veri, deploy ve yetki değişiklikleri ayrı açık onay gerektirir. Kredi tüketimi garanti edilmez.
-Sources: https://antigravity.google/docs/subagents/ ; https://antigravity.google/docs/remote-agents/
+## Native model bindings
+Antigravity custom subagent YAML model alanı resmi olarak `pro`, `flash`, `inherit` seviyelerini destekler. Bu YAML'a gemini-neon, gemini-helium veya thinking/effort gibi belgelenmemiş alanlar ekleme. Aşağıdaki model isimleri hedef, tier ise gerçek yapılandırmadır. Platformun pro/flash çözümlemesi için sabit model eşleştirmesi varsayılmaz. Native çağrı sırasında gerçek model/effort gösteriliyorsa kaydet; farklıysa raporla. Kesin model zorunluysa istemci seçicisinde desteklenen ayrı oturumla role-based görev ver veya Lead devralır; bunu otomatik native model yönlendirmesi olarak raporlama.
+| Role ID | Native name | YAML tier | Tercih edilen gerçek model | Effort hedefi |
+| --- | --- | --- | --- | --- |
+| lead | lead | pro | Gemini Neon | Medium |
+| ui_ux_designer | ui-ux-designer | flash | Gemini Helium | Medium |
+| frontend_developer | frontend-developer | flash | Gemini Helium | Medium |
+| backend_developer | backend-developer | flash | Gemini Helium | Medium |
+| motion_designer | motion-designer | flash | Gemini Helium | Medium |
+| qa_engineer | qa-engineer | flash | Gemini Helium | Medium |
+| seo_performance | seo-performance | flash | Gemini Helium | Medium |
+
+## Execution and budget
+- Fast/Standard Medium her iki tier için hedef; Engineering/Critical yalnız risk gerektirirse yükseltilir. Model sağlayıcı ve kullanıcı planına göre gerçek kredi tüketimini /usage veya istemci göstergeleri üzerinden ölç; veri yoksa N/A. Hiçbir tasarruf oranı garanti edilmez.
+- Tek Lead/entegratör. Native Orchestrator etkinse gereksiz ikinci planlama ayağı veya aynı iş için ekstra worker açma. Ayrı custom agents sadece bağımsız, paralel, sınırlı task packet gerektiğinde; iç içe sub-agent yok. En fazla 3 custom worker politika sınırı, doğrudan ürün concurrency ayarı değil.
+- Her worker için base SHA, write scope, kabul kriterleri, bağımlılık, bütçe ve 0–3 seçili skill. Aynı dosyada tek yazar. Modelin otomatik seçiminden bağımsız olarak gerçekte kullanılan skill ve test kanıtı dön.
+- Bir worker hatasında önce brief'i daralt, bir kez tekrar dene; karmaşık auth, algoritma, güvenlik, AI veya mimari risklerinde Lead/üst model incelemesi. Tekrar hata veya kritik risk varsa release BLOCKED. Ücretli kapasite ve yeni izin için açık onay, prod deploy için ayrı onay.
+- Yerleşik native roller desteklenmiyorsa sırayla aynı role-contract ile çalış ve gerçek model/araç eksikliklerini açıkla.
+
+## Gerçek ortam ayarı
+Antigravity App: Settings > Models (veya Models & Usage) > Orchestrator Settings. Erişiliyorsa Planner Gemini Neon, Medium; Executor Gemini Helium, Medium. Fast doğrudan Neon Medium veya free fallback; Standard varsayılan Orchestrator, Engineering/Critical için model/effort seçicisinden gerekçeli yükselt. Remote preset ayarlanamıyorsa fiili preset'i raporla. CLI /model veya /effort yalnız desteklendiği yerde kullan. Sonraki konuşmada seçili model/effort ve native ajan çağrısını test et.
+Official reference: https://antigravity.google/docs/models/ ; https://antigravity.google/docs/subagents/ ; https://antigravity.google/docs/remote-agents/
 
 ---
 
 # WORKFLOWS — Çalıştırılabilir geliştirme reçeteleri
 Ortak adımlar: intake → preflight (repo/branch/stack/tools/risks) → track seç → acceptance criteria → scope/task packet → implement/test → independent review (gerekliyse) → Lead integration → release gate → handoff.
-## Fast Track (ufak değişiklik / düşük risk) — Codex Astra medium / Antigravity Pro normal
+## Fast Track (ufak değişiklik / düşük risk) — Codex Astra medium / Antigravity Neon/Orchestrator Medium, accessible fallback
 Lead: brief ve kabul kriterleri (1–5 maddelik), doğrudan değişiklik; ihtiyaç varsa bir worker. Hedefli test ve smoke evidence. Teslim: diff/sonuç/eksik test. Scope büyürse Standard.
-## Standard Track (MVP, kurumsal site, özellik) — Codex Astra medium / Antigravity Pro normal
+## Standard Track (MVP, kurumsal site, özellik) — Codex Astra medium / Antigravity Neon/Orchestrator Medium, accessible fallback
 Grill Me/Grill with Docs → PRD/spec → UI & teknik yaklaşım → user approval of material decisions → To Tickets → parallel independent slices → TDD/implementation → QA → Lead review → preview. Her bağımsız slice end-to-end doğrulanabilir.
-## Engineering Track (auth, prod data, AI agency, karmaşık simülasyon, SaaS) — Codex Astra high/xhigh / Antigravity Pro deep when supported
+## Engineering Track (auth, prod data, AI agency, karmaşık simülasyon, SaaS) — Codex Astra high/xhigh / Antigravity Neon High/Extra when supported
 Standard + threat model, ADR, data contracts, integration/negative tests, migration plan, observability, performance evidence, rollback and release checklist. Ücretli/prod/critical gate durdur ve onay iste.
 ## Recipes
 | Recipe | Trigger | Steps / skills / MCP | Exit evidence |
@@ -130,6 +151,8 @@ Before each phase Lead consults AGENT_SKILL_ROUTING.md, sets the actual selected
 Platform adapter: follow the active platform model policy and report actual runtime/model. No mandatory duplicate skill workflow.
 
 Apple/HIG review recipe: confirm platform/brief → select $apple-design → targeted original UI audit (hierarchy, controls, typography, contrast, states, motion) → scoped recommendations → preview/keyboard/contrast evidence; no duplicate full design audit.
+
+Antigravity: native Orchestrator plans/executes inside the main session. Avoid repeating planning and assignment for the same slice. See ANTIGRAVITY_MODEL_POLICY.md and actual model selector.
 
 ---
 
@@ -351,6 +374,8 @@ Impeccable, Differential Review and Audit Website are portable adaptations. Nati
 
 Antigravity native identifiers and model tiers are in ROLE_SKILL_MAP.json. All role skill references are eligible pools, never auto-preload. Use /skill-name if available or open the selected SKILL.md directly.
 
+Model preference is separate from native tier and skill pool: refer to ROLE_SKILL_MAP.json and ANTIGRAVITY_MODEL_POLICY.md.
+
 ---
 
 # MCP Registry — Candidate registry
@@ -476,6 +501,9 @@ D14 | 2026-12-21 | Superpowers explicitly routed to Lead as conditional alternat
 ## v1.4.1
 - User requested apple-design integration. Added MIT plugin bundle at pinned commit eb3fb3a0dccdd957c53a48a28c258cd9163d942b; Apple-owned full HIG texts excluded. Conditional routing for UI, frontend, QA and motion. Original plugins and model tiers preserved; runtime test pending.
 
+## v1.4.2
+- Updated Antigravity policy based on official current model catalog. Neon/Orchestrator Lead, Carbon management target, Helium execution and Hydrogen fallback; native tier-only YAML preserved. Medium Fast/Standard; High/Extra for justified risk. No new billing or runtime activation implied.
+
 ---
 
 # Evaluation — Evidence and iteration
@@ -501,21 +529,23 @@ GitHub repository and commit SHA are shared source of truth. No automatic inter-
 
 ---
 
-# Web Development Studio — Antigravity setup v1.4.1
+# Web Development Studio — Antigravity setup v1.4.2
 ## Scope
 Portable dual-platform starter kit. Contains 7 role contracts, 7 native Antigravity Markdown agents (Lead + workers), original Codex config and 49 packaged skills. No duplicated skill tree, MCP credentials or application dependencies are installed.
 ## Existing GitHub repo (recommended)
-1. Create a review branch from current main. Extract this ZIP preserving dot folders. Merge files into repo root, not a nested folder. For a clean v1.3.1 template, replace the package files with the v1.4.1 versions; inspect diff and any user-specific changes before merge. For a product repo, merge selectively and do not overwrite product instructions or logs. Never delete .codex.
+1. Create a review branch from current main. Extract this ZIP preserving dot folders. Merge files into repo root, not a nested folder. For a clean v1.3.1 template, replace the package files with the v1.4.2 versions; inspect diff and any user-specific changes before merge. For a product repo, merge selectively and do not overwrite product instructions or logs. Never delete .codex.
 2. On pristine template branch run: `python3 scripts/validate_studio.py` (Python 3.11+). It verifies this exact snapshot, not an evolving application. Check diff, then authorized PR/merge; refresh published Codex environment if necessary. Use Git (not browser bulk upload) to preserve dot directories. 
 3. In updated Antigravity App select Remote, New Project, Add Resource, GitHub; authorize and select the target private repository. Choose project, check out intended branch, confirm actual commit. If Remote unavailable, don't silently run a local heavy workload; update client/check account entitlement.
-4. Verify AGENTS.md and workspace skills / native agents are discovered. Select Lead or use main agent with Lead contract. Choose accessible Pro model; do not assume the frontmatter overrides primary model picker. Use /agents or customization panel where available. Verify role discovery and a harmless subagent call; if unsupported use sequential role instructions.
+4. Verify AGENTS.md and workspace skills / native agents are discovered. Select Lead or use main agent with Lead contract. Choose eligible Gemini Neon Medium or Orchestrator; Free/Plus fallback Helium Medium; do not assume the frontmatter overrides primary model picker. Use /agents or customization panel where available. Verify role discovery and a harmless subagent call; if unsupported use sequential role instructions.
 5. No project dependencies yet. Use /env-setup when developing a real app (where available); do not configure generic startup or blanket install scripts. Use actual app's lockfile/runtime and relevant preview. 
 6. Review Plugins / MCP only for a task need. No automatic auth; remote network secrets via approved UI, never commit credentials. Use project-scoped access and verify read-only capability first.
 ## First prompt (read-only)
-Read AGENTS.md and ANTIGRAVITY_MODEL_POLICY.md. Confirm Remote runtime, repository and branch. Run python3 scripts/validate_studio.py only in the pristine template. Inspect actual native skills and custom agent discovery; report actual model and tier. Invoke one read-only Flash specialist for an independent scoped check if supported and report actual invocation/model evidence; otherwise report unsupported and use role fallback. Do not modify files, install packages, push or deploy. Separate offline pass from live model, agents, skills, and MCP checks.
+Read AGENTS.md and ANTIGRAVITY_MODEL_POLICY.md. Confirm Remote runtime, repository and branch. Run python3 scripts/validate_studio.py only in the pristine template. Inspect actual native skills and custom agent discovery; report actual model and tier. Invoke one read-only native flash-tier specialist (Helium target) for an independent scoped check if supported and report actual invocation/model evidence; otherwise report unsupported and use role fallback. Do not modify files, install packages, push or deploy. Separate offline pass from live model, agents, skills, and MCP checks.
 ## Official references
 - https://antigravity.google/docs/remote-agents/
 - https://antigravity.google/docs/skills/
 - https://antigravity.google/docs/rules/
 - https://antigravity.google/docs/subagents/
 - https://antigravity.google/docs/mcp/
+
+Review Settings > Models > Orchestrator Settings if available: planner Neon Medium, executor Helium Medium; for Free/Plus direct Helium Medium. See model policy. Do not claim exact worker model from a tier name.

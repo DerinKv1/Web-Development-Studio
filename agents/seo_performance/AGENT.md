@@ -38,4 +38,4 @@ Prioritized SEO/GEO/performance findings, actual metrics or unknowns, route/sour
 
 Return selected and actually used skill names independently, with file/command evidence and checks not executed. Respect authorization boundaries, STANDARDS.md and the task packet.
 
-**Antigravity model policy:** flash; native agent `seo-performance`. See ANTIGRAVITY_MODEL_POLICY.md.
+**Antigravity model policy:** native tier `flash`; target Gemini Helium Medium, fallback Gemini Hydrogen where available; Lead selects higher effort by track/risk. Native agent `seo-performance`. Exact model/effort is not pinned by this contract; see ANTIGRAVITY_MODEL_POLICY.md.

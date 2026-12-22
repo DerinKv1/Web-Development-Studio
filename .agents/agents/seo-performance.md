@@ -15,3 +15,5 @@ Eligible primary skills (not automatic): $seo-audit, $ai-seo, $audit-website
 Conditional skills: $web-design-guidelines, $webapp-testing, $research
 
 Select 0–3 relevant skills per phase with trigger/rationale; read only required .agents/skills/<name>/SKILL.md and relevant references. Antigravity invocation uses /skill-name when available. Never install or connect unapproved tools. Default tool components are retained; permissions are governed by actual client and task scope. Report unavailable actions and actual model/skills.
+
+Model target: Gemini Helium Medium (fallback Gemini Hydrogen); role YAML only requests the native `flash` tier. Check actual model/effort if exposed; no unsupported model IDs or automatic billing. Apply track/risk escalation policy.

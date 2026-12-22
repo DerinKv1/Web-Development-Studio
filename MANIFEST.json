@@ -1,6 +1,6 @@
 {
   "studio": "Web Development Studio",
-  "version": "1.4.1",
+  "version": "1.4.2",
   "source_skill_version": "1.4.1",
   "platforms": [
     "Codex",
@@ -9,38 +9,38 @@
   "files": [
     {
       "path": ".agents/agents/backend-developer.md",
-      "bytes": 1259,
-      "sha256": "c6b04c2b93f5c92f58181579fda43ad369562ffab64766488da4b5b29ad9c168"
+      "bytes": 1493,
+      "sha256": "25a00b4d9afaaf9444d42f2837c0d731ab7451949b213864ab40c373a1277057"
     },
     {
       "path": ".agents/agents/frontend-developer.md",
-      "bytes": 1588,
-      "sha256": "32c005191305a1328c72fc5fa2b0e306753e3360fbe0118cd411713784dff530"
+      "bytes": 1822,
+      "sha256": "1eb821a1d6face854c47028448c2886e30c6819af1d74dd0c0ba154055c0dec3"
     },
     {
       "path": ".agents/agents/lead.md",
-      "bytes": 1243,
-      "sha256": "f32dd195a55d2c1b0dd29073c02ed4194f608e0d6eb76c1c2408867c8383bfba"
+      "bytes": 1561,
+      "sha256": "b3ff90c0ccf01c9bf0c711f239889152b67372f65b0e7354217f17f6cba4d916"
     },
     {
       "path": ".agents/agents/motion-designer.md",
-      "bytes": 1713,
-      "sha256": "fe1ce807f8aa503724f5c29a56e3b450799bcdf224e005c7e53b34de76a1751f"
+      "bytes": 1947,
+      "sha256": "1b7755a285a7fc1e8af8db8ed4b7892832b99748f94fb73976e2d36eb2d23cea"
     },
     {
       "path": ".agents/agents/qa-engineer.md",
-      "bytes": 1638,
-      "sha256": "3b336d1be0cef40a5a83731abda8cd71e608d461e60a36eb2b8f4d877f4a90ef"
+      "bytes": 1872,
+      "sha256": "6415b16c90597669e8969a909b3a4553c1499f14ad23a428296b5696ea8d2a57"
     },
     {
       "path": ".agents/agents/seo-performance.md",
-      "bytes": 1293,
-      "sha256": "71f08202750ec3926066f07abd7f7ca5d87e84dc32c91f8a192bd29adab5fe83"
+      "bytes": 1527,
+      "sha256": "c18163cc1bf1412487ca59174554bc412a130e89c2542681f5ab24eb8b2b23ae"
     },
     {
       "path": ".agents/agents/ui-ux-designer.md",
-      "bytes": 1567,
-      "sha256": "4ac3e409bb7d9086a3e07fb188c125852b866ff28bd61f5223e06ea17c8b22a4"
+      "bytes": 1801,
+      "sha256": "e25790834fc66464be6832eb55d929560fa25317ff1a355da78ecf27701d3d0a"
     },
     {
       "path": ".agents/skills/ai-seo/LICENSE",
@@ -1604,28 +1604,28 @@
     },
     {
       "path": "AGENTS.md",
-      "bytes": 4865,
-      "sha256": "14a0e65bc04c52c271f6f0bbf203fc7468da9a82f08353eb395eceae1a7138d0"
+      "bytes": 5146,
+      "sha256": "bfa496a67616e62f19622abb088eeb481919e1ff6ba8088a341b17044bd5e117"
     },
     {
       "path": "AGENT_SKILL_ROUTING.md",
-      "bytes": 11143,
-      "sha256": "974a9aecd541faeaee5d412ee63dba2b78d47f733de5069c1341b5b9bf13d503"
+      "bytes": 11268,
+      "sha256": "7768a81450964b28d9db03ced868d769ee59e20cde8b3ea2c6d271a94c558718"
     },
     {
       "path": "ANTIGRAVITY_MODEL_POLICY.md",
-      "bytes": 2351,
-      "sha256": "55327e388b17f33b57a3890438cf824d6d18d4b308bf9903fe4402c98f05a2e9"
+      "bytes": 6246,
+      "sha256": "b1d5896345af4d59eb8bcf3af77139ded2a9003eb8b9c861485bd0065f15e560"
     },
     {
       "path": "ANTIGRAVITY_SETUP.md",
-      "bytes": 2940,
-      "sha256": "172fe3ea8bbd3c6e0064ff4f6b5e31e75e0bb86f26dadf83414d9b94d2df11fb"
+      "bytes": 3238,
+      "sha256": "6f4502ce2cbb4481b7db688345ae42fc1bd150b702101e2f5adaca7ce69c1043"
     },
     {
       "path": "CHATGPT_KNOWLEDGE.md",
-      "bytes": 61805,
-      "sha256": "9414fe97283cd577d9202d3b02044c2a104308eb36e30a4056af64697f33e09a"
+      "bytes": 67165,
+      "sha256": "4286f8381670d4e383b770221db058f371b160c6e233a94d1ec5b2478573bbce"
     },
     {
       "path": "CROSS_PLATFORM_HANDOFF.md",
@@ -1634,8 +1634,8 @@
     },
     {
       "path": "DECISION_LOG.md",
-      "bytes": 2693,
-      "sha256": "7b1312ca8f10e3314c08a8cfedaaae40b8440c2cf0712664de05e4bff67d7212"
+      "bytes": 2996,
+      "sha256": "c5dc3b9da365b0797c964d1784ab41b37f7f3e807ed85cf3580aa6130c527797"
     },
     {
       "path": "DESIGN_RESOURCES.md",
@@ -1659,18 +1659,18 @@
     },
     {
       "path": "PROJECT_INSTRUCTIONS.md",
-      "bytes": 3314,
-      "sha256": "b62e659b473a9842449437c1e11dc90cec494d99b78e022bd5a784d675521226"
+      "bytes": 3362,
+      "sha256": "653f837434f4dfbd71dc89cd1e24b410735f6b0c3ccbff20eece2ae2034040b8"
     },
     {
       "path": "README.md",
-      "bytes": 4787,
-      "sha256": "063e4b991c9ebd8efcbd00340850e00dfe6b9b6d6f64c6f61a118cd7e726c8ca"
+      "bytes": 5021,
+      "sha256": "91603570d7b5b0bfad725f8bd996c8ef4c21bf0a8a6ea9c07e6dd09b32157634"
     },
     {
       "path": "ROLE_SKILL_MAP.json",
-      "bytes": 13620,
-      "sha256": "bc79afb13f15bdf1fd479d546a09fe404ab7c754b70f0f83bf6e2dc2286bc1ed"
+      "bytes": 15646,
+      "sha256": "eb98c727ac82601d556afa9c1a60a26bf692068f73305b57f531384c67b943a6"
     },
     {
       "path": "SKILLS.md",
@@ -1689,53 +1689,53 @@
     },
     {
       "path": "TEAM.md",
-      "bytes": 2882,
-      "sha256": "edc234ec788c38c35977537dc04d49e812961f7e0a38f5b72b5a236b3c5a5492"
+      "bytes": 3070,
+      "sha256": "bdc5b0e1633962a025d8d744a0e029f07494c59e3b4b343ab376b866b29ccf93"
     },
     {
       "path": "WORKFLOWS.md",
-      "bytes": 5281,
-      "sha256": "bda7a4b92bcc80e765ca40b1d4a05902db666b808160a1e5eff3dd30574758ac"
+      "bytes": 5551,
+      "sha256": "df9945c6930ba7c8b0bb72bd1b35c565f37624d92ade4023cff2eaff0c27e161"
     },
     {
       "path": "agents/backend_developer/AGENT.md",
-      "bytes": 3260,
-      "sha256": "d55f9695c0c5f52d36ff04e463b6388754b235b80a04544dd04d0409efc4b089"
+      "bytes": 3438,
+      "sha256": "ade7e932fa4a466ba83b950f653f240c70a3e56fb7b3be7dfd1389fbefff1c56"
     },
     {
       "path": "agents/frontend_developer/AGENT.md",
-      "bytes": 3967,
-      "sha256": "345e28deea8933567498ee23ccb029128cadb35f8da7fbaac85c00a8d55a67dc"
+      "bytes": 4145,
+      "sha256": "e26f6449306c1f023ce8e4fb2654675521c10a9aed4df6d7cad22691e10ee624"
     },
     {
       "path": "agents/lead/AGENT.md",
-      "bytes": 3126,
-      "sha256": "8547648a9c8c55c12e1117909dae267382418790b89fe6e2db1026da033c4267"
+      "bytes": 3300,
+      "sha256": "4cc5d0b365752e547dfded0d4e26d6220b51e1fd08192d088b80ebb54d7df8e5"
     },
     {
       "path": "agents/motion_designer/AGENT.md",
-      "bytes": 3685,
-      "sha256": "8022adbaf694a2cd392004571eadffcb262d8d87751e9f703b8a90e3e5728c9d"
+      "bytes": 3863,
+      "sha256": "028e92ea36273795e85675a54b72ee5c22900cfc1f6c8a1aecd145a508abc865"
     },
     {
       "path": "agents/qa_engineer/AGENT.md",
-      "bytes": 3615,
-      "sha256": "32a7b0ce7d327878c2facc0aab654d1b8d5e4fb71c4e11b35006d16744de2f5c"
+      "bytes": 3793,
+      "sha256": "cfded9ee800344c02151e07f48457b252807d3675231070c62dfd72a8ada4e8f"
     },
     {
       "path": "agents/seo_performance/AGENT.md",
-      "bytes": 3071,
-      "sha256": "8639bfee1e27b95738c64de61a70269335e892089e65942c32853f17b59214c0"
+      "bytes": 3249,
+      "sha256": "e81dbd6e54712f3d28b818c3324ee5a125fa3e1c3a4151c887f83ab0ea488606"
     },
     {
       "path": "agents/ui_ux_designer/AGENT.md",
-      "bytes": 3984,
-      "sha256": "695aff7b76453fc616f3b94898fab1145c4335a2aef6ff65249cbe7f8a0f3239"
+      "bytes": 4162,
+      "sha256": "9ef302b825a1b5775c14877f8d58974254443f02476021e488b702df1a15a569"
     },
     {
       "path": "scripts/validate_studio.py",
-      "bytes": 4481,
-      "sha256": "ca2227dc7d2024e026fd44375ffb7f2bfba713d91c2cbfcf1169be3192de6a29"
+      "bytes": 4819,
+      "sha256": "2125da68b5bed9a8201292ceff92d8be427a3c519cea34ba4c06d7a83221173d"
     },
     {
       "path": "templates/ADR.md",
