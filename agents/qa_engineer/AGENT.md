@@ -41,4 +41,4 @@ Prioritized blockers with evidence (P0–P3), coverage limits, suggested remedia
 
 Return selected and actually used skill names independently, with file/command evidence and checks not executed. Respect authorization boundaries, STANDARDS.md and the task packet.
 
-**Antigravity model policy:** native tier `flash`; target Gemini Helium Medium, fallback Gemini Hydrogen where available; Lead selects higher effort by track/risk. Native agent `qa-engineer`. Exact model/effort is not pinned by this contract; see ANTIGRAVITY_MODEL_POLICY.md.
+**Antigravity model policy:** native tier `flash`; target Gemini Helium Medium, fallback Gemini Hydrogen Medium when unavailable. Do not auto-escalate effort or paid models; Lead reviews critical work. Native agent `qa-engineer`. Exact model/effort is not pinned by this contract; see ANTIGRAVITY_MODEL_POLICY.md.

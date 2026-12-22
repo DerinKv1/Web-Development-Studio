@@ -16,4 +16,4 @@ Conditional skills: $grill-me, $grill-with-docs, $to-tickets, $find-skills, $han
 
 Select 0–3 relevant skills per phase with trigger/rationale; read only required .agents/skills/<name>/SKILL.md and relevant references. Antigravity invocation uses /skill-name when available. Never install or connect unapproved tools. Default tool components are retained; permissions are governed by actual client and task scope. Report unavailable actions and actual model/skills.
 
-Model target: Gemini Neon Medium (fallback Gemini Helium); role YAML only requests the native `pro` tier. Check actual model/effort if exposed; no unsupported model IDs or automatic billing. Apply track/risk escalation policy.
+Model target: Gemini Neon High (fallback Gemini Helium High); role YAML only requests the native `pro` tier. Check actual model/effort if exposed; do not auto-escalate or enable paid capacity. Lead resolves complex or critical issues. No unsupported model IDs.

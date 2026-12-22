@@ -29,3 +29,6 @@ D14 | 2026-12-21 | Superpowers explicitly routed to Lead as conditional alternat
 
 ## v1.4.2
 - Updated Antigravity policy based on official current model catalog. Neon/Orchestrator Lead, Carbon management target, Helium execution and Hydrogen fallback; native tier-only YAML preserved. Medium Fast/Standard; High/Extra for justified risk. No new billing or runtime activation implied.
+
+## v1.4.3
+- Derin approved Neon High Lead, Helium Medium all sub-agents, including managers. Native Lead pro/worker flash, verify actual model and thinking levels; no automatic higher effort. Prior v1.4.2 Antigravity model targets superseded. Codex unchanged.

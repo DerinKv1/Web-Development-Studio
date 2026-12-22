@@ -1,30 +1,24 @@
-# Antigravity — Gemini model ve kredi politikası v1.4.2
+# Antigravity — Gemini model ve kredi politikası v1.4.3
 
-Codex primary, Antigravity secondary, cloud-first. Kaynak kontrolü: 2026-12-22. Model kataloğu hesap, Google planı, istemci, bölge ve yönetici ayarına bağlıdır. ChatGPT Plus, Google AI Pro erişimi anlamına gelmez. Ücretli plana geçiş/API kredisi kullanma kararı Derin'e aittir.
+Codex primary, Antigravity secondary, cloud-first. Derin'in onayladığı iki seviyeli model politikası: **Lead Gemini Neon High; bütün alt ajanlar Gemini Helium Medium.** Product Manager ve Software Architect dahil tüm uzmanlar aynı ekonomik seviyede; kritik mimari, ürün kararı, güvenlik ve entegrasyon sorumluluğu Lead'de. Model kataloğu hesap, bölge, plan ve istemciye bağlıdır; yeni ücretli kapasite veya API harcamasını otomatik etkinleştirme.
 
-## Model kataloğu ve kullanım
-- Gemini Neon: Lead/planner ve kritik inceleme hedefi; Medium, High, Extra seçenekleri mevcut katalogda desteklenir. Paid Google AI Pro/Ultra veya uygun enterprise/trial erişimi gerekir.
-- Gemini Carbon: Product Manager / Software Architect için üst seviye alternatif planlama ve inceleme hedefi, Medium (desteklenirse); Neon yedeği. Fiyat veya kalite sıralaması garanti edilmez.
-- Gemini Helium: odaklı uygulama, kodlama, UI/UX, QA ve paralel worker işleri için varsayılan hedef. Tüm bireysel planlarda listelenir; model varsayılanı High olabildiğinden Medium hedefini seçiciden doğrula.
-- Gemini Hydrogen: Helium kullanılamadığında yedek uygulama modeli. Tüm bireysel planlarda listelenir. Medium hedefi; gerektiğinde High.
-- Orchestrator: uygun hesaplarda tek oturumda planner ve executor arasında native görev devri. Varsayılan planner Neon, executor Helium (Helium yoksa Hydrogen). Özel seçim destekleniyorsa ayarla; desteklenmeyen Remote veya managed istemcide gösterilen preset ve gerçek model ile çalış. Native Orchestrator, Studio Lead rolünün ürün/kalite sorumluluğunu ortadan kaldırmaz; executor ayrı bir custom sub-agent olarak sayılmaz.
-- Gemini Argon, Gemini 3.8/3.7/3.6 Flash, Gemini 3.1 Pro güncel katalogda Enterprise seçenekleri olarak listeleniyor, kişisel hesapta varsayma. Claude modellerini varsayılan olarak seçme; kullanıcının ayrı tercihi gerekir.
-
-## Adaptive track policy (önerilen hedefler)
-| Track | Lead / planner | Executor / worker hedefi | Eşzamanlı custom worker |
+## Model settings and Adaptive Development
+| Track | Lead / planner | Executor / all custom workers | Eşzamanlı custom worker |
 | --- | --- | --- | --- |
-| Fast | Neon Medium (direkt; plan gerekmezse kısa uygulama) | Helium Medium (gerektiğinde) | 0–1 |
-| Standard | Orchestrator: Neon Medium | Helium Medium | 0–3 |
-| Engineering | Orchestrator: Neon High | Helium Medium; karmaşık slice High gerekçeli | 0–3 |
-| Critical | Neon Extra (desteklenirse), yoksa High; native Orchestrator uygun ise | Helium High veya Lead doğrudan denetim | 0–3 |
+| Fast | Neon High | Helium Medium | 0–1 |
+| Standard | Neon High | Helium Medium | 0–3 |
+| Engineering | Neon High | Helium Medium | 0–3 |
+| Critical | Neon High (Lead direct review) | Helium Medium | 0–3 |
 
-Neon/Orchestrator erişimi yoksa Lead Helium Medium (Fast/Standard), Helium High (Engineering), Helium Extra veya High (Critical); Helium yoksa Hydrogen aynı erişilebilir seviyede. Carbon erişimi varsa Neon alternatifi olarak kullanılabilir. Free/Google AI Plus kullanıcıları Helium/Hydrogen ile çalışabilir; otomatik ücretli yükseltme yok. Medium yoksa en yakın uygun erişilebilir seviyeyi kullanıcıya bildir. Orchestrator yapılandırma seçeneği yoksa doğrudan Lead modelini seç ve native specialist çağrısını yalnız doğrulanabilir şekilde kullan. Track sınıflandırması UI/model ayarını otomatik değiştirmez.
+Track yalnızca işin planlama, test, doğrulama ve delegasyon derinliğini belirler; modeli kendiliğinden değiştirmez. Extra/Max veya üst worker modeli kullanma ancak Derin açıkça isterse. Lead için Neon yoksa Helium High, Helium yoksa Hydrogen High; worker için Helium yoksa Hydrogen Medium. Fallback'i açıkça raporla, ücretli plan otomatik seçme. Google AI Free/Plus'ta Neon bulunmayabilir; ChatGPT Plus Google AI Pro değildir. Carbon veya üçüncü taraf modeller varsayılan değil.
 
-## Native model bindings
-Antigravity custom subagent YAML model alanı resmi olarak `pro`, `flash`, `inherit` seviyelerini destekler. Bu YAML'a gemini-neon, gemini-helium veya thinking/effort gibi belgelenmemiş alanlar ekleme. Aşağıdaki model isimleri hedef, tier ise gerçek yapılandırmadır. Platformun pro/flash çözümlemesi için sabit model eşleştirmesi varsayılmaz. Native çağrı sırasında gerçek model/effort gösteriliyorsa kaydet; farklıysa raporla. Kesin model zorunluysa istemci seçicisinde desteklenen ayrı oturumla role-based görev ver veya Lead devralır; bunu otomatik native model yönlendirmesi olarak raporlama.
-| Role ID | Native name | YAML tier | Tercih edilen gerçek model | Effort hedefi |
+Google AI Pro/Ultra veya uygun başka planlarda native Orchestrator destekleniyorsa planner Neon High ve executor Helium Medium seç. Fast görevlerde kısa plan ve doğrudan uygulama; gereksiz native handoff ve ek custom worker açma. Native planner/executor ikinci bir Studio Lead veya custom subagent değildir. Remote preset özelleştirmesi mevcut değilse fiili preset'i raporla; direkt Neon High seçeneğini kullanabilirsin.
+
+## Native role bindings
+Native custom agent YAML alanı yalnız `pro`, `flash`, `inherit` model tier seviyelerine göre yapılandırılır. Lead pro, tüm worker'lar flash. Bu tier'ların Neon/Helium veya effort'a birebir çözümlendiğini varsayma. Kesin model hedefi ve Medium/High ayarı gerçek istemci seçicisinde doğrulanır. Belgelenmemiş model ID veya effort alanı ekleme. Native model/effort gösterilemiyorsa bilinmiyor diye raporla; kesin kontrol gereken görevde desteklenen ayrı oturumla hedef modeli seç veya Lead devralır. Model hedefi uyuşmuyorsa otomatik pahalı modele yükseltme.
+| Role ID | Native name | YAML tier | Model hedefi | Effort |
 | --- | --- | --- | --- | --- |
-| lead | lead | pro | Gemini Neon | Medium |
+| lead | lead | pro | Gemini Neon | High |
 | ui_ux_designer | ui-ux-designer | flash | Gemini Helium | Medium |
 | frontend_developer | frontend-developer | flash | Gemini Helium | Medium |
 | backend_developer | backend-developer | flash | Gemini Helium | Medium |
@@ -32,13 +26,10 @@ Antigravity custom subagent YAML model alanı resmi olarak `pro`, `flash`, `inhe
 | qa_engineer | qa-engineer | flash | Gemini Helium | Medium |
 | seo_performance | seo-performance | flash | Gemini Helium | Medium |
 
-## Execution and budget
-- Fast/Standard Medium her iki tier için hedef; Engineering/Critical yalnız risk gerektirirse yükseltilir. Model sağlayıcı ve kullanıcı planına göre gerçek kredi tüketimini /usage veya istemci göstergeleri üzerinden ölç; veri yoksa N/A. Hiçbir tasarruf oranı garanti edilmez.
-- Tek Lead/entegratör. Native Orchestrator etkinse gereksiz ikinci planlama ayağı veya aynı iş için ekstra worker açma. Ayrı custom agents sadece bağımsız, paralel, sınırlı task packet gerektiğinde; iç içe sub-agent yok. En fazla 3 custom worker politika sınırı, doğrudan ürün concurrency ayarı değil.
-- Her worker için base SHA, write scope, kabul kriterleri, bağımlılık, bütçe ve 0–3 seçili skill. Aynı dosyada tek yazar. Modelin otomatik seçiminden bağımsız olarak gerçekte kullanılan skill ve test kanıtı dön.
-- Bir worker hatasında önce brief'i daralt, bir kez tekrar dene; karmaşık auth, algoritma, güvenlik, AI veya mimari risklerinde Lead/üst model incelemesi. Tekrar hata veya kritik risk varsa release BLOCKED. Ücretli kapasite ve yeni izin için açık onay, prod deploy için ayrı onay.
-- Yerleşik native roller desteklenmiyorsa sırayla aynı role-contract ile çalış ve gerçek model/araç eksikliklerini açıkla.
-
-## Gerçek ortam ayarı
-Antigravity App: Settings > Models (veya Models & Usage) > Orchestrator Settings. Erişiliyorsa Planner Gemini Neon, Medium; Executor Gemini Helium, Medium. Fast doğrudan Neon Medium veya free fallback; Standard varsayılan Orchestrator, Engineering/Critical için model/effort seçicisinden gerekçeli yükselt. Remote preset ayarlanamıyorsa fiili preset'i raporla. CLI /model veya /effort yalnız desteklendiği yerde kullan. Sonraki konuşmada seçili model/effort ve native ajan çağrısını test et.
-Official reference: https://antigravity.google/docs/models/ ; https://antigravity.google/docs/subagents/ ; https://antigravity.google/docs/remote-agents/
+## Token and quality controls
+- Lead tek entegratör. Worker yalnız bağımsız, sınırlandırılmış iş paketi olduğunda çağrılır; aynı dosyada tek yazar. En çok 3 custom worker politika sınırı, platform ayarı olduğu varsayılmaz. Alt ajanlar başka ajan başlatmaz.
+- Worker'a yalnız task ID, base SHA, gerekli dosyalar, 0–3 seçili skill, kabul kriteri ve bütçe. Tüm repo/sohbeti tekrar kopyalama. Sonuçları test kanıtıyla dön; Lead nihai incelemeyi yapar.
+- Hata halinde brief'i daralt, bir kez Medium worker ile yeniden dene; tekrar eden hata veya kritik karar için Lead High incelemesi. Kritik risk çözülemezse release BLOCKED. Üretim, yeni izin ve ücretli kapasite ayrı onaya bağlı.
+- Orchestrator native planner/executor mevcutsa aynı slice için ikinci planlama zinciri kurma. Gerçek model, effort, token/kredi, süre ve kaliteyi istemci erişiminden kaydet; bilinmiyorsa N/A. Maliyet tasarrufu oranı garanti edilmez.
+- Settings > Models (Models & Usage) > Orchestrator Settings: Planner Gemini Neon High; Executor Gemini Helium Medium. Model picker'dan gerçek modeli onayla; Remote preset bunu desteklemiyorsa farkı raporla. Yeni konuşmada harmless native invocation testiyle tier/model/effort ve skill aktifliğini doğrula.
+Official sources: https://antigravity.google/docs/models/ ; https://antigravity.google/docs/subagents/ ; https://antigravity.google/docs/remote-agents/

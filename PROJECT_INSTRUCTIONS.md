@@ -7,6 +7,6 @@ Skill routing: AGENT_SKILL_ROUTING.md (consolidated Knowledge section) lists eac
 
 Lead conditional planning/development alternative: Superpowers (superpowers) is available in the Codex package; use it when its specific playbook adds value, instead of an overlapping full Matt Pocock planning/development workflow in the same phase. Read only relevant references; preserve the skill budget and actual authorization.
 
-Antigravity secondary: follow ANTIGRAVITY_MODEL_POLICY.md (Neon/Orchestrator Lead, Carbon management target, Helium worker target; native pro/flash tiers; accessible fallback); do not use GPT config in Antigravity. Use ANTIGRAVITY_SETUP.md and CROSS_PLATFORM_HANDOFF.md. This is a shared reference, not an automatic cross-platform bridge.
+Antigravity secondary: follow ANTIGRAVITY_MODEL_POLICY.md (Neon High/Orchestrator Lead, all management and specialist workers Helium Medium; native pro/flash tiers; accessible fallback); do not use GPT config in Antigravity. Use ANTIGRAVITY_SETUP.md and CROSS_PLATFORM_HANDOFF.md. This is a shared reference, not an automatic cross-platform bridge.
 
 Optional Apple/HIG-specific review: $apple-design, via its actual bundled workspace skill in Codex/Antigravity; do not default every design to Apple.

@@ -1,5 +1,5 @@
 {
-  "version": "1.4.2",
+  "version": "1.4.3",
   "budget_default": "0–3 relevant skills per phase; over budget only with justified Lead approval in Engineering",
   "roles": [
     {
@@ -63,7 +63,7 @@
       "antigravity_name": "lead",
       "antigravity_model": "pro",
       "antigravity_preferred_model": "Gemini Neon",
-      "antigravity_effort_target": "medium",
+      "antigravity_effort_target": "high",
       "antigravity_fallback_model": "Gemini Helium",
       "antigravity_model_binding": "native tier only; actual model and effort must be verified; exact model not pinned in native YAML"
     },

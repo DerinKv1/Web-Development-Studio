@@ -1,10 +1,10 @@
 # WORKFLOWS — Çalıştırılabilir geliştirme reçeteleri
 Ortak adımlar: intake → preflight (repo/branch/stack/tools/risks) → track seç → acceptance criteria → scope/task packet → implement/test → independent review (gerekliyse) → Lead integration → release gate → handoff.
-## Fast Track (ufak değişiklik / düşük risk) — Codex Astra medium / Antigravity Neon/Orchestrator Medium, accessible fallback
+## Fast Track (ufak değişiklik / düşük risk) — Codex Astra medium / Antigravity Neon High / Helium Medium, accessible fallback
 Lead: brief ve kabul kriterleri (1–5 maddelik), doğrudan değişiklik; ihtiyaç varsa bir worker. Hedefli test ve smoke evidence. Teslim: diff/sonuç/eksik test. Scope büyürse Standard.
-## Standard Track (MVP, kurumsal site, özellik) — Codex Astra medium / Antigravity Neon/Orchestrator Medium, accessible fallback
+## Standard Track (MVP, kurumsal site, özellik) — Codex Astra medium / Antigravity Neon High / Helium Medium, accessible fallback
 Grill Me/Grill with Docs → PRD/spec → UI & teknik yaklaşım → user approval of material decisions → To Tickets → parallel independent slices → TDD/implementation → QA → Lead review → preview. Her bağımsız slice end-to-end doğrulanabilir.
-## Engineering Track (auth, prod data, AI agency, karmaşık simülasyon, SaaS) — Codex Astra high/xhigh / Antigravity Neon High/Extra when supported
+## Engineering Track (auth, prod data, AI agency, karmaşık simülasyon, SaaS) — Codex Astra high/xhigh / Antigravity Neon High / Helium Medium, accessible fallback
 Standard + threat model, ADR, data contracts, integration/negative tests, migration plan, observability, performance evidence, rollback and release checklist. Ücretli/prod/critical gate durdur ve onay iste.
 ## Recipes
 | Recipe | Trigger | Steps / skills / MCP | Exit evidence |

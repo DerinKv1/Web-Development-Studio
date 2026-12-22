@@ -14,4 +14,4 @@ Every role receives TASK_PACKET.md fields; do not open child agents. Lead checks
 ## Role contracts and skill policy
 Every role has a dedicated `agents/<role_id>/AGENT.md`. Exact primary/conditional pools and triggers are in [AGENT_SKILL_ROUTING.md](AGENT_SKILL_ROUTING.md); each executable Codex and Antigravity custom-agent configuration mirrors its own pools. Lead/root contract is [agents/lead/AGENT.md](agents/lead/AGENT.md), not an extra spawned agent. Assign only matching skills in TASK_PACKET.md.
 
-Antigravity targets: Lead Neon/Orchestrator; management Carbon; specialists Helium with Hydrogen fallback; native tier pro/flash only. See current model policy and actual client support.
+Antigravity targets: Lead Neon High/Orchestrator; all management and specialists Helium Medium with Hydrogen Medium fallback; native tier pro/flash only. See current model policy and actual client support.

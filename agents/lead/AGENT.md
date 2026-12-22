@@ -41,4 +41,4 @@ Track, scoped task packets (selected skills + rationale), actual model/effort, m
 
 Return selected and actually used skill names independently, with file/command evidence and checks not executed. Respect authorization boundaries, STANDARDS.md and the task packet.
 
-**Antigravity model policy:** native tier `pro`; target Gemini Neon Medium, fallback Gemini Helium where available; Lead selects higher effort by track/risk. Native agent `lead`. Exact model/effort is not pinned by this contract; see ANTIGRAVITY_MODEL_POLICY.md.
+**Antigravity model policy:** native tier `pro`; target Gemini Neon High, fallback Gemini Helium High when unavailable. Do not auto-escalate effort or paid models; Lead reviews critical work. Native agent `lead`. Exact model/effort is not pinned by this contract; see ANTIGRAVITY_MODEL_POLICY.md.

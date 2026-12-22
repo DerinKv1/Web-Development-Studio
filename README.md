@@ -1,4 +1,4 @@
-# Web Development Studio | v1.4.2
+# Web Development Studio | v1.4.3
 ## 1 — Codex first
 Extract ZIP preserving hidden .codex and .agents directories. For a new repo, copy contents to repo root. For existing repo, **merge**, never overwrite existing AGENTS.md or .codex/config.toml without review. Keep templates as starter references, use project-specific PRD / DESIGN.md / specs when needed. Do not copy unrelated code. Open repo in Codex, trust only after inspection. Confirm current model picker has GPT-6.3 Astra, GPT-6.2 Sol, Luna and Terra, project config and agents are recognized; if not adjust model IDs to available equivalents in MODEL_POLICY; in cloud sessions without config support use manual routing. Cloud-first does not mean Codex CLI automatically runs remotely: choose hosted task/environment if available. 
 Root config sets Astra medium (Fast/Standard) and max 3 concurrent threads; select high for Engineering or xhigh for critical work manually before the run when supported. Track classification itself does not change the active model setting. custom .codex/agents contain explicit specialist model and instructions. Existing settings and managed restrictions take precedence where applicable. Use only accessible tools and approved permissions; no unreviewed auto installation. Optional MCP example is not active. Verify configured servers with `codex mcp list` and authenticating as needed. Do not add secrets to repo. 
@@ -25,3 +25,5 @@ See ANTIGRAVITY_SETUP.md for Remote projects, model selection, native agents and
 Patch v1.4.1: Apple Design MIT plugin variant integrated; native role routing updated.
 
 Patch v1.4.2: Antigravity updated for Gemini Neon, Carbon, Helium and Hydrogen, native Orchestrator and account-sensitive fallback; exact model resolution remains runtime-dependent. Codex configuration and all skill files unchanged.
+
+Patch v1.4.3: Derin approved Neon High Lead and Helium Medium for all Antigravity workers (including management); no automatic model escalation. All Codex configuration and bundled skills unchanged.
