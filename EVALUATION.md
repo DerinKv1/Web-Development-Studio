@@ -5,4 +5,6 @@ Score only observed evidence (0–2 each): spec fidelity, functional tests, code
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | No run yet | — | — | N/A | — | N/A | — | — | — | NOT RUN | — |
 After 3–5 real tasks compare single-agent vs delegated outcomes (similar scope): acceptance/defects, elapsed time, measured usage and rework. Keep delegation only if benefit justifies overhead; sample is descriptive, not proof.
-Role-routing offline validation checks each referenced bundled skill, role contract and TOML pool. It is not a runtime model/subagent/MCP test. For pilot runs capture real skill usage, missed triggers, model/effort and test evidence; optimize only after observed measurements.
+Role-routing offline validation checks each referenced bundled skill, role contract, Codex TOML pool and Antigravity native role metadata. It is not a runtime model/subagent/MCP test. For pilot runs capture real skill usage, missed triggers, model/effort and test evidence; optimize only after observed measurements.
+
+For each pilot record platform, cloud/local, actual model tier, selected vs used skills, native subagent discovery/invocation evidence, and skipped tools. Separate offline integrity from live integration.

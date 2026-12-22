@@ -20,3 +20,9 @@ D12 | 2026-12-21 | Native repo-local skill bundle and selective discovery | Appr
 D13 | 2026-12-21 | Role-level primary / conditional skill contracts and four additional skills | Approved — requested v1.3 update | One role map, generated Markdown and Codex role instructions; narrow activation by trigger; excluded the previously unaccepted architecture skill from v1.3; no native CLI/MCP auto-install.
 
 D14 | 2026-12-21 | Superpowers explicitly routed to Lead as conditional alternative | Approved — user requested final correction | Choose only needed playbook and avoid duplicated full Matt Pocock methodology.
+
+## v1.4.0 migration
+- User requested Antigravity equivalents of both studios. Implementation choice: dual-platform package with intact Codex native configuration, shared skills, Antigravity native role adapters and separate model policy. No live remote test yet; no repo push from this build.
+
+## v1.4.1
+- User requested apple-design integration. Added MIT plugin bundle at pinned commit eb3fb3a0dccdd957c53a48a28c258cd9163d942b; Apple-owned full HIG texts excluded. Conditional routing for UI, frontend, QA and motion. Original plugins and model tiers preserved; runtime test pending.

@@ -45,3 +45,6 @@ Additional resources: Inspo (https://inspomcp.dev/), Figma (https://www.figma.co
 
 ## Active Studio routing
 Use $studio-design-resources for selecting resources by role and brief. Use the entire table as an index only; open 2–4 relevant sources, not all 38. For each selected source log URL, license/terms check where applicable, and the original design decision. See $shadcn, $emil-design-eng, $animate, $design-taste-frontend or $frontend-ui-engineering for implementation and review. Component packages and premium libraries are not installed by this registry. Each specific URL, library license, and available plan must be verified when used.
+
+## Apple Design skill
+Use `$apple-design` when the brief calls for HIG-informed native/cross-platform UX, accessibility or restrained Liquid Glass. Reference current Apple documentation as needed; never copy proprietary UI assets. Choose it instead of overlapping audit skills, not as a default visual style.

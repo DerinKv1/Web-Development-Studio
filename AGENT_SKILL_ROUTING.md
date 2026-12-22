@@ -1,15 +1,15 @@
-# Agent skill routing — v1.3.1
+# Agent skill routing — v1.4.1
 Primary = preferred eligible pool, never mandatory bulk load. Conditional = activate only on matching trigger and authorized scope. Default budget 0–3 skills per phase (1–3 if needed); choose the narrowest workflow, no duplicate stacks. Lead may authorize more only for justified Engineering work. Skill instructions do not grant new permissions.
-Lead selects skills by actual task, not all assigned skills. Each agent has its own Markdown contract; Codex custom-agent TOML mirrors the same primary and conditional pool. New skills are project-local snapshots, not independently activated in ChatGPT Projects.
+Lead selects skills by actual task, not all assigned skills. Each agent has its own Markdown contract; Codex TOML and Antigravity Markdown mirror the same primary and conditional pool. New skills are project-local snapshots, not independently activated in ChatGPT Projects.
 ## Role map
 | Role | Primary pool | Conditional pool | AGENT.md |
 | --- | --- | --- | --- |
 | lead | `$studio-development-workflows`, `$plan-skill`, `$to-spec` | `$grill-me`, `$grill-with-docs`, `$to-tickets`, `$find-skills`, `$handoff`, `$retro`, `$code-review`, `$superpowers` | [Role contract](agents/lead/AGENT.md) |
-| ui_ux_designer | `$studio-design-resources`, `$frontend-design`, `$frontend-ui-engineering` | `$design-taste-frontend`, `$impeccable`, `$emil-design-eng`, `$better-icons`, `$shadcn`, `$web-design-guidelines`, `$prototype`, `$build-awwwards-quality-sites`, `$superdesign` | [Role contract](agents/ui_ux_designer/AGENT.md) |
-| frontend_developer | `$frontend-ui-engineering`, `$webapp-testing`, `$web-design-guidelines` | `$frontend-design`, `$impeccable`, `$vercel-react-best-practices`, `$shadcn`, `$studio-design-resources`, `$emil-design-eng`, `$animate`, `$gsap-react`, `$tdd`, `$diagnosing-bugs`, `$audit-website` | [Role contract](agents/frontend_developer/AGENT.md) |
+| ui_ux_designer | `$studio-design-resources`, `$frontend-design`, `$frontend-ui-engineering` | `$design-taste-frontend`, `$impeccable`, `$emil-design-eng`, `$better-icons`, `$shadcn`, `$web-design-guidelines`, `$prototype`, `$build-awwwards-quality-sites`, `$superdesign`, `$apple-design` | [Role contract](agents/ui_ux_designer/AGENT.md) |
+| frontend_developer | `$frontend-ui-engineering`, `$webapp-testing`, `$web-design-guidelines` | `$frontend-design`, `$impeccable`, `$vercel-react-best-practices`, `$shadcn`, `$studio-design-resources`, `$emil-design-eng`, `$animate`, `$gsap-react`, `$tdd`, `$diagnosing-bugs`, `$audit-website`, `$apple-design` | [Role contract](agents/frontend_developer/AGENT.md) |
 | backend_developer | `$studio-cloud-backend`, `$api-design-principles`, `$security-best-practices` | `$supabase-development`, `$supabase-postgres-best-practices`, `$tdd`, `$diagnosing-bugs`, `$differential-review` | [Role contract](agents/backend_developer/AGENT.md) |
-| motion_designer | `$animate`, `$gsap-core`, `$react-three-fiber` | `$gsap-react`, `$gsap-timeline`, `$gsap-scrolltrigger`, `$gsap-performance`, `$impeccable`, `$emil-design-eng`, `$webapp-testing`, `$shadergradient`, `$liquid-glass-js`, `$liquid-logo` | [Role contract](agents/motion_designer/AGENT.md) |
-| qa_engineer | `$webapp-testing`, `$code-review`, `$security-best-practices` | `$tdd`, `$diagnosing-bugs`, `$differential-review`, `$audit-website`, `$web-design-guidelines`, `$impeccable` | [Role contract](agents/qa_engineer/AGENT.md) |
+| motion_designer | `$animate`, `$gsap-core`, `$react-three-fiber` | `$gsap-react`, `$gsap-timeline`, `$gsap-scrolltrigger`, `$gsap-performance`, `$impeccable`, `$emil-design-eng`, `$webapp-testing`, `$shadergradient`, `$liquid-glass-js`, `$liquid-logo`, `$apple-design` | [Role contract](agents/motion_designer/AGENT.md) |
+| qa_engineer | `$webapp-testing`, `$code-review`, `$security-best-practices` | `$tdd`, `$diagnosing-bugs`, `$differential-review`, `$audit-website`, `$web-design-guidelines`, `$impeccable`, `$apple-design` | [Role contract](agents/qa_engineer/AGENT.md) |
 | seo_performance | `$seo-audit`, `$ai-seo`, `$audit-website` | `$web-design-guidelines`, `$webapp-testing`, `$research` | [Role contract](agents/seo_performance/AGENT.md) |
 
 ## Triggers and outputs (ChatGPT knowledge). The same rules are in each separate role file.
@@ -36,6 +36,7 @@ Deliver: Track, scoped task packets (selected skills + rationale), actual model/
 - `$web-design-guidelines`, `$prototype`: Check accessibility or validate a proposed flow respectively.
 - `$build-awwwards-quality-sites`: Only for explicitly ambitious marketing/portfolio design, with performance and accessibility.
 - `$superdesign`: Optional concept ideation when available; no extra visual pipeline by default.
+- `$apple-design`: Only for Apple/HIG-informed UX, native/cross-platform conventions, accessibility or Liquid Glass review; preserve original identity, verify current claims; choose instead of overlapping general design audit.
 Deliver: Original DESIGN.md, design tokens, flows, responsive/error states, asset provenance and design acceptance checks.
 
 ### frontend_developer — Frontend Developer / Engineer
@@ -47,6 +48,7 @@ Deliver: Original DESIGN.md, design tokens, flows, responsive/error states, asse
 - `$animate`, `$gsap-react`: Choose a single relevant animation workflow when motion is required.
 - `$tdd`, `$diagnosing-bugs`: Regression or reproducible bug, one workflow at a time.
 - `$audit-website`: For a website-quality or launch-readiness task; passive/authorized and no unapproved paid scanning.
+- `$apple-design`: Only for Apple/HIG-informed UX, native/cross-platform conventions, accessibility or Liquid Glass review; preserve original identity, verify current claims; choose instead of overlapping general design audit.
 Deliver: Scoped source changes, preview and tested interactions, build/typecheck evidence, actual skills used and risks.
 
 ### backend_developer — Backend Developer / Engineer
@@ -65,6 +67,7 @@ Deliver: Scoped API/domain/db change, examples, positive/negative authorization 
 - `$impeccable`, `$emil-design-eng`: Targeted motion critique or fine interaction details, not duplicate pipelines.
 - `$webapp-testing`: Verify fallback, reduced motion, screen sizes and controls.
 - `$shadergradient`, `$liquid-glass-js`, `$liquid-logo`: Only for explicitly requested specialized visual effects; select one, preserve fallback and avoid duplicate motion stacks.
+- `$apple-design`: Only for Apple/HIG-informed UX, native/cross-platform conventions, accessibility or Liquid Glass review; preserve original identity, verify current claims; choose instead of overlapping general design audit.
 Deliver: Storyboard or scoped animations, reduced-motion fallback and observed performance/browser evidence.
 
 ### qa_engineer — QA & Security / QA Engineer
@@ -75,6 +78,7 @@ Deliver: Storyboard or scoped animations, reduced-motion fallback and observed p
 - `$differential-review`: Authorized security-sensitive PR/commit/diff; evidence and remediation, no intrusive probes.
 - `$audit-website`: Website readiness or public-route quality checks; manual/available tools only if scanner absent.
 - `$web-design-guidelines`, `$impeccable`: Accessibility or visual quality checks, select only when relevant.
+- `$apple-design`: Only for Apple/HIG-informed UX, native/cross-platform conventions, accessibility or Liquid Glass review; preserve original identity, verify current claims; choose instead of overlapping general design audit.
 Deliver: Prioritized blockers with evidence (P0–P3), coverage limits, suggested remediation and retest results.
 
 ### seo_performance — SEO & Performance Specialist
@@ -88,3 +92,5 @@ Deliver: Prioritized SEO/GEO/performance findings, actual metrics or unknowns, r
 ## Discovery and constraints
 If no bundled skill fits, Lead uses `$find-skills` to verify actual source, license, scope and runtime compatibility, then obtains any required approval before integrating. Existing installed skills can be used if accessible and within scope. New CLI/MCP access, billable operations and broader permissions are not authorized by role assignment.
 Impeccable, Differential Review and Audit Website are portable adaptations. Native CLI/plugins/hosted MCP not installed; Anthropic Frontend Design preserves upstream skill body. Differential Review is defensive and read-only by default. The previously unaccepted improve-codebase-architecture skill is not included in v1.3.
+
+Antigravity native identifiers and model tiers are in ROLE_SKILL_MAP.json. All role skill references are eligible pools, never auto-preload. Use /skill-name if available or open the selected SKILL.md directly.

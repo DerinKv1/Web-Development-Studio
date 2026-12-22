@@ -1,10 +1,10 @@
 # WORKFLOWS — Çalıştırılabilir geliştirme reçeteleri
 Ortak adımlar: intake → preflight (repo/branch/stack/tools/risks) → track seç → acceptance criteria → scope/task packet → implement/test → independent review (gerekliyse) → Lead integration → release gate → handoff.
-## Fast Track (ufak değişiklik / düşük risk) — Astra medium
+## Fast Track (ufak değişiklik / düşük risk) — Codex Astra medium / Antigravity Pro normal
 Lead: brief ve kabul kriterleri (1–5 maddelik), doğrudan değişiklik; ihtiyaç varsa bir worker. Hedefli test ve smoke evidence. Teslim: diff/sonuç/eksik test. Scope büyürse Standard.
-## Standard Track (MVP, kurumsal site, özellik) — Astra medium
+## Standard Track (MVP, kurumsal site, özellik) — Codex Astra medium / Antigravity Pro normal
 Grill Me/Grill with Docs → PRD/spec → UI & teknik yaklaşım → user approval of material decisions → To Tickets → parallel independent slices → TDD/implementation → QA → Lead review → preview. Her bağımsız slice end-to-end doğrulanabilir.
-## Engineering Track (auth, prod data, AI agency, karmaşık simülasyon, SaaS) — Astra high; kritik problemler xhigh
+## Engineering Track (auth, prod data, AI agency, karmaşık simülasyon, SaaS) — Codex Astra high/xhigh / Antigravity Pro deep when supported
 Standard + threat model, ADR, data contracts, integration/negative tests, migration plan, observability, performance evidence, rollback and release checklist. Ücretli/prod/critical gate durdur ve onay iste.
 ## Recipes
 | Recipe | Trigger | Steps / skills / MCP | Exit evidence |
@@ -28,3 +28,7 @@ Invoke $studio-development-workflows for a scoped feature; $studio-design-resour
 
 ## Role skill selection gate
 Before each phase Lead consults AGENT_SKILL_ROUTING.md, sets the actual selected skill names and triggers in TASK_PACKET.md, and avoids redundant skill stacks. For new UI use frontend-design or the targeted Taste/frontend engineering route; for refinement choose impeccable or Emil as appropriate; for authorized sensitive diffs use differential-review; for public-site QA/audit use audit-website with available tools. Record actual usage in EVALUATION.md and verify rather than assume.
+
+Platform adapter: follow the active platform model policy and report actual runtime/model. No mandatory duplicate skill workflow.
+
+Apple/HIG review recipe: confirm platform/brief → select $apple-design → targeted original UI audit (hierarchy, controls, typography, contrast, states, motion) → scoped recommendations → preview/keyboard/contrast evidence; no duplicate full design audit.

@@ -33,3 +33,6 @@ P0 common candidate; P1 if needed; P2 optional. No server in this table is autom
 
 ## AgenticSkills discovery integration
 Search https://agenticskills.io/mcp and https://registry.modelcontextprotocol.io/ only for a confirmed missing capability. For a named server, follow its publisher docs and confirm transport, actual read/write scopes, auth, costs, data transfer and installation source. Existing accessible connectors are preferred; example config is inactive. Workflow recipe mappings: Distinctive UI -> reference lookup (Inspo/Refero if available) plus browser; QA Loop -> browser/DevTools + GitHub; SaaS -> GitHub + selected dev DB/preview host + optional Sentry. These integrations are task routing, not an enabled remote MCP connection.
+
+## Antigravity connector setup
+Use the actual client Marketplace / MCP management surface; remote availability differs from local MCP. Prefer approved built-in browser for preview and authorized GitHub resource connection. Do not import Codex TOML or secrets into Antigravity. Enable only required servers, confirm actual tools/read scope with a harmless test, record result and revoke path. No MCP installed or authenticated by this bundle. Official: https://antigravity.google/docs/remote-agents/ and https://antigravity.google/docs/mcp/ .

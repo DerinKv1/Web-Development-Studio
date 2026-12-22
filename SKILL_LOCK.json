@@ -1,9 +1,9 @@
 {
   "studio": "Web Development Studio",
-  "version": "1.3.1",
-  "verified_date": "2026-12-21",
+  "version": "1.4.1",
+  "verified_date": "2026-12-22",
   "scope": "project-local .agents/skills; no global installation or remote MCP authentication",
-  "skill_count": 48,
+  "skill_count": 49,
   "skills": [
     {
       "name": "ai-seo",
@@ -249,6 +249,80 @@
           "path": "assets/icon.svg",
           "sha256": "8936b24f674a1250d999e2c2b5901374fb4240426f32bd1ae340c352a90d617d",
           "bytes": 1738
+        }
+      ]
+    },
+    {
+      "name": "apple-design",
+      "source": "https://github.com/dickwu/apple-design-skill",
+      "source_commit": "eb3fb3a0dccdd957c53a48a28c258cd9163d942b",
+      "status": "BUNDLED_ADAPTED",
+      "notes": "MIT upstream plugin variant; license and notice included; Apple-owned HIG pages excluded; Studio guardrails; no executable hooks or auto-install.",
+      "files": [
+        {
+          "path": "LICENSE",
+          "bytes": 1066,
+          "sha256": "6c57f1c4a59df247a04182c9d95a45d8e040cf6995b44f1eb51d92a02ca47365"
+        },
+        {
+          "path": "NOTICE.md",
+          "bytes": 3479,
+          "sha256": "3532e0f8b230a913d2ae966ce8852d9b9f725f3b904cd1d6daa0295cd5cfb4f0"
+        },
+        {
+          "path": "SKILL.md",
+          "bytes": 31866,
+          "sha256": "38eb89ee296e0c83cc6125ae6728b67de978f7c7e7660397a04330cf2bcda3d3"
+        },
+        {
+          "path": "STUDIO_SOURCE.md",
+          "bytes": 381,
+          "sha256": "e0ea4cb16ca37660184dddbca50cc42e8fac3962e7d274bf8813015ce48e2d2c"
+        },
+        {
+          "path": "assets/apple-style.css.md",
+          "bytes": 15137,
+          "sha256": "bf788fff5d7ce67eb70a9983bb061e5abf523c042e7b8fd1c569c7e104f6680a"
+        },
+        {
+          "path": "assets/exemplo.html.md",
+          "bytes": 22043,
+          "sha256": "a43b4200f47b945f21ddf900f27278ae14311f26448a14f3427418632809f416"
+        },
+        {
+          "path": "references/code-audit.md",
+          "bytes": 12265,
+          "sha256": "8916d10ff73cef7de4fbb5522dc24fb4e3c6a094237d6122863229251a49197d"
+        },
+        {
+          "path": "references/cross-platform.md",
+          "bytes": 4713,
+          "sha256": "6355a4a07ced4b25fe5512d7e5efa1a3bd60ed608c0e63f1c917d57d52872b15"
+        },
+        {
+          "path": "references/heritage.md",
+          "bytes": 16494,
+          "sha256": "035206842544dc9c55332f9eb4b8ce238bc8672d7990f41a2400ca577bb69481"
+        },
+        {
+          "path": "references/hig/liquid-glass.md",
+          "bytes": 13309,
+          "sha256": "32db1512368a54db242482fdd2dcb80079aec0a594f00bfb3eb0f268ee72ef10"
+        },
+        {
+          "path": "references/pt-br-copy.md",
+          "bytes": 3948,
+          "sha256": "673d9715e17e1ff1e9ba3d4cac797e87b0e2bc229bb716b338594774359f6edd"
+        },
+        {
+          "path": "references/tokens.md",
+          "bytes": 7154,
+          "sha256": "59f9c7a51a1a46b6160f530a9844bd9a47b56db00c01d417b03810292e1b5a8e"
+        },
+        {
+          "path": "references/web-build.md",
+          "bytes": 5964,
+          "sha256": "309ce447102028b6f38b4897ae13cbf1c7328720582e0d4263c12d63fc3df3a5"
         }
       ]
     },
@@ -2154,5 +2228,6 @@
       "status": "NOT_INCLUDED",
       "reason": "Previous personal-skill registration was not accepted; not included in v1.3. Architecture alternatives are codebase-design/domain-modeling when available."
     }
-  ]
+  ],
+  "base_snapshot_version": "1.3.1"
 }

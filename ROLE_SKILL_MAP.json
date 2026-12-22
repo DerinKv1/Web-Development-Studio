@@ -1,5 +1,5 @@
 {
-  "version": "1.3.1",
+  "version": "1.4.1",
   "budget_default": "0–3 relevant skills per phase; over budget only with justified Lead approval in Engineering",
   "roles": [
     {
@@ -59,7 +59,9 @@
           "Use Superpowers as an alternative to the overlapping Matt Pocock planning/development workflow when multi-step execution, authorized independent delegation, systematic debugging, TDD or verification benefit from its specific playbook. Read only the matching reference; use the default skill budget and do not run both complete methodologies in the same phase."
         ]
       ],
-      "output": "Track, scoped task packets (selected skills + rationale), actual model/effort, merged review evidence and acceptance decision."
+      "output": "Track, scoped task packets (selected skills + rationale), actual model/effort, merged review evidence and acceptance decision.",
+      "antigravity_name": "lead",
+      "antigravity_model": "pro"
     },
     {
       "role_id": "ui_ux_designer",
@@ -79,7 +81,8 @@
         "web-design-guidelines",
         "prototype",
         "build-awwwards-quality-sites",
-        "superdesign"
+        "superdesign",
+        "apple-design"
       ],
       "triggers": [
         [
@@ -117,9 +120,15 @@
         [
           "superdesign",
           "Optional concept ideation when available; no extra visual pipeline by default."
+        ],
+        [
+          "apple-design",
+          "Only for Apple/HIG-informed UX, native/cross-platform conventions, accessibility or Liquid Glass review; preserve original identity, verify current claims; choose instead of overlapping general design audit."
         ]
       ],
-      "output": "Original DESIGN.md, design tokens, flows, responsive/error states, asset provenance and design acceptance checks."
+      "output": "Original DESIGN.md, design tokens, flows, responsive/error states, asset provenance and design acceptance checks.",
+      "antigravity_name": "ui-ux-designer",
+      "antigravity_model": "flash"
     },
     {
       "role_id": "frontend_developer",
@@ -141,7 +150,8 @@
         "gsap-react",
         "tdd",
         "diagnosing-bugs",
-        "audit-website"
+        "audit-website",
+        "apple-design"
       ],
       "triggers": [
         [
@@ -175,9 +185,15 @@
         [
           "audit-website",
           "For a website-quality or launch-readiness task; passive/authorized and no unapproved paid scanning."
+        ],
+        [
+          "apple-design",
+          "Only for Apple/HIG-informed UX, native/cross-platform conventions, accessibility or Liquid Glass review; preserve original identity, verify current claims; choose instead of overlapping general design audit."
         ]
       ],
-      "output": "Scoped source changes, preview and tested interactions, build/typecheck evidence, actual skills used and risks."
+      "output": "Scoped source changes, preview and tested interactions, build/typecheck evidence, actual skills used and risks.",
+      "antigravity_name": "frontend-developer",
+      "antigravity_model": "flash"
     },
     {
       "role_id": "backend_developer",
@@ -217,7 +233,9 @@
           "For authorized security-relevant diffs; escalate confirmed material risks to Lead."
         ]
       ],
-      "output": "Scoped API/domain/db change, examples, positive/negative authorization tests, migration/rollback plan where needed."
+      "output": "Scoped API/domain/db change, examples, positive/negative authorization tests, migration/rollback plan where needed.",
+      "antigravity_name": "backend-developer",
+      "antigravity_model": "flash"
     },
     {
       "role_id": "motion_designer",
@@ -238,7 +256,8 @@
         "webapp-testing",
         "shadergradient",
         "liquid-glass-js",
-        "liquid-logo"
+        "liquid-logo",
+        "apple-design"
       ],
       "triggers": [
         [
@@ -268,9 +287,15 @@
         [
           "shadergradient / liquid-glass-js / liquid-logo",
           "Only for explicitly requested specialized visual effects; select one, preserve fallback and avoid duplicate motion stacks."
+        ],
+        [
+          "apple-design",
+          "Only for Apple/HIG-informed UX, native/cross-platform conventions, accessibility or Liquid Glass review; preserve original identity, verify current claims; choose instead of overlapping general design audit."
         ]
       ],
-      "output": "Storyboard or scoped animations, reduced-motion fallback and observed performance/browser evidence."
+      "output": "Storyboard or scoped animations, reduced-motion fallback and observed performance/browser evidence.",
+      "antigravity_name": "motion-designer",
+      "antigravity_model": "flash"
     },
     {
       "role_id": "qa_engineer",
@@ -287,7 +312,8 @@
         "differential-review",
         "audit-website",
         "web-design-guidelines",
-        "impeccable"
+        "impeccable",
+        "apple-design"
       ],
       "triggers": [
         [
@@ -317,9 +343,15 @@
         [
           "web-design-guidelines / impeccable",
           "Accessibility or visual quality checks, select only when relevant."
+        ],
+        [
+          "apple-design",
+          "Only for Apple/HIG-informed UX, native/cross-platform conventions, accessibility or Liquid Glass review; preserve original identity, verify current claims; choose instead of overlapping general design audit."
         ]
       ],
-      "output": "Prioritized blockers with evidence (P0–P3), coverage limits, suggested remediation and retest results."
+      "output": "Prioritized blockers with evidence (P0–P3), coverage limits, suggested remediation and retest results.",
+      "antigravity_name": "qa-engineer",
+      "antigravity_model": "flash"
     },
     {
       "role_id": "seo_performance",
@@ -357,7 +389,10 @@
           "Only for source/market evidence gaps; exclude private data from web search."
         ]
       ],
-      "output": "Prioritized SEO/GEO/performance findings, actual metrics or unknowns, route/source evidence and recheck."
+      "output": "Prioritized SEO/GEO/performance findings, actual metrics or unknowns, route/source evidence and recheck.",
+      "antigravity_name": "seo-performance",
+      "antigravity_model": "flash"
     }
-  ]
+  ],
+  "source_skill_version": "1.4.1"
 }

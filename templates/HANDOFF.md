@@ -1,5 +1,5 @@
 # Agent Handoff
-Task / role / branch / base SHA / status:
+Task / role / platform / branch / base SHA / head SHA / status:
 ## Context & source of truth
 ## Objective & acceptance criteria
 ## Changes and file paths
@@ -10,3 +10,5 @@ Task / role / branch / base SHA / status:
 ## Approval status
 ## Tools/model actually used, usage or N/A
 Never include credentials or private data.
+
+Target platform / next owner / exclusive write paths / PR URL or commit / lock release:

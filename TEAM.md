@@ -1,5 +1,5 @@
 # Web Development Studio — Team
-Lead (root) GPT-6.3 Astra (Fast/Standard medium; Engineering high; critical xhigh); Derin Product Owner. Lead owns integration and release decision.
+Lead (root) GPT-6.3 Astra (Fast/Standard medium; Engineering high; critical xhigh); Derin Product Owner. Lead owns integration and release decision. Codex model sütunu aşağıdadır; Antigravity model eşleştirmesi ANTIGRAVITY_MODEL_POLICY.md.
 | Role ID | Rol | Model / effort | Sorumluluk ve teslim |
 | --- | --- | --- | --- |
 | ui_ux_designer | UI/UX Designer | gpt-6.1-terra / medium | Design direction, reference research, design tokens, flows and accessible states; deliver DESIGN.md or written design proposal, responsive states and asset provenance. Do not copy proprietary designs. Read DESIGN_RESOURCES.md and SKILLS.md; use Figma/Refero if available. Never implement unless scoped. |
@@ -12,4 +12,4 @@ Lead (root) GPT-6.3 Astra (Fast/Standard medium; Engineering high; critical xhig
 Every role receives TASK_PACKET.md fields; do not open child agents. Lead checks independent review before elevated release. See MODEL_POLICY.md.
 
 ## Role contracts and skill policy
-Every role has a dedicated `agents/<role_id>/AGENT.md`. Exact primary/conditional pools and triggers are in [AGENT_SKILL_ROUTING.md](AGENT_SKILL_ROUTING.md); each executable Codex custom-agent configuration mirrors its own pools. Lead/root contract is [agents/lead/AGENT.md](agents/lead/AGENT.md), not an extra spawned agent. Assign only matching skills in TASK_PACKET.md.
+Every role has a dedicated `agents/<role_id>/AGENT.md`. Exact primary/conditional pools and triggers are in [AGENT_SKILL_ROUTING.md](AGENT_SKILL_ROUTING.md); each executable Codex and Antigravity custom-agent configuration mirrors its own pools. Lead/root contract is [agents/lead/AGENT.md](agents/lead/AGENT.md), not an extra spawned agent. Assign only matching skills in TASK_PACKET.md.

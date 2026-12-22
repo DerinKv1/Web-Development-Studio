@@ -1,6 +1,7 @@
-# SKILLS — Native Codex integration v1.3
-Each listed **bundled** skill has a real .agents/skills/<name>/SKILL.md plus selected supporting files. Codex discovers repo skills; explicitly use $skill-name or read the project file when name duplicates a user/global skill. Only activate 1–3 relevant skills per task phase (more only for justified Engineering work); avoid redundant planning, design or motion stacks. Do not preload every SKILL.md or supporting file. See SKILL_LOCK.json for provenance and file checksums, and run scripts/validate_studio.py for integrity. Installation here is project-local; not a live ChatGPT Project/custom-agent or global install.
+# SKILLS — Native cross-platform integration v1.4.1
+Each listed **bundled** skill has a real .agents/skills/<name>/SKILL.md plus selected supporting files. Codex and Antigravity discover repo skills; explicitly use $skill-name (Codex) or /skill-name (Antigravity) or read the project file when name duplicates a user/global skill. Only activate 1–3 relevant skills per task phase (more only for justified Engineering work); avoid redundant planning, design or motion stacks. Do not preload every SKILL.md or supporting file. See SKILL_LOCK.json for provenance and file checksums, and run scripts/validate_studio.py for integrity. Installation here is project-local; not a live ChatGPT Project/custom-agent or global install.
 ## Bundled (actual native project files)
+- `$apple-design` — MIT plugin variant; Apple/HIG UX review, platform conventions, accessibility and Liquid Glass; no Apple full-text HIG bundle.
 - `$ai-seo` — verified upstream/plugin adaptation
 - `$animate` — verified upstream/plugin adaptation
 - `$api-design-principles` — existing user skill / studio workflow
@@ -97,3 +98,5 @@ Prioritize the smallest relevant skill set; catalog status is a discovery snapsh
 Role routing: Lead/PM Core; designer UI; frontend UI + Quality; backend Backend + Quality; motion Motion; SEO SEO; Architect Core/Backend; AI AI; DevOps DevOps; QA Quality. Record validation/install status per repository.
 
 Lead v1.3.1 routing: `$superpowers` is an explicit conditional skill in both studios. See the Lead role contract and routing map for selection logic.
+
+Original v1.3.1 skill snapshots remain byte-for-byte; apple-design is added in v1.4.1. A skill may document tool-specific functionality; check actual tool access and adapt safely, never claim unavailable checks succeeded.

@@ -1,13 +1,15 @@
-# Web Development Studio — Project Knowledge v1.3.1
+# Web Development Studio — Cross-platform Knowledge v1.4.1
 
-Consolidated knowledge for ChatGPT Projects. Role contracts and exact skill triggers are summarized in AGENT_SKILL_ROUTING.md. Native Codex skills and role configs live in the ZIP, not activated by this knowledge file.
+Reference snapshot. Do not upload both consolidated and individual documents into the same knowledge area; repository AGENTS.md is active instructions. No native activation from this file.
+
+---
 
 # Web Development Studio — Lead operating contract
-Amaç: Özgün, performanslı, erişilebilir kurumsal siteler, landing page ve interaktif web deneyimleri. Derin Product Owner; root Codex oturumu Lead. Project Instructions ChatGPT köprüsüdür; repo için geçerli yönlendirme burada.
+Amaç: Özgün, performanslı, erişilebilir kurumsal siteler, landing page ve interaktif web deneyimleri. Derin Product Owner; ana oturum Lead. Project Instructions ChatGPT köprüsüdür; repo için geçerli yönlendirme burada.
 ## Her görev
-1. Preflight: repo talimatlarını, git status/branch, stack, mevcut test ve araçları incele. Kabul kriterlerini ve scope'u tutarlı hale getir. Kaynak: [WORKFLOWS.md](WORKFLOWS.md); track seç ve gerekçelendir. MODEL_POLICY.md uyarınca Astra medium (Fast/Standard), high (Engineering), xhigh (kritik) hedefini kontrol et; oturum ayarı farklıysa gerçek ayarı ve gerekli manuel değişikliği bildir.
+1. Preflight: repo talimatlarını, git status/branch, stack, mevcut test ve araçları incele. Kabul kriterlerini ve scope'u tutarlı hale getir. Kaynak: [WORKFLOWS.md](WORKFLOWS.md); track seç ve gerekçelendir. MODEL_POLICY.md içinden çalıştığın platformu seç. Codex: Astra medium/high/xhigh; Antigravity: Pro Lead ve iş riskine göre düşünme derinliği. Gerçek ayarı doğrula; farklıysa bildir.
 2. Kritik ürün/mimari/güvenlik/maliyet/production kararı ve kapsam değişikliği için Derin'den açık onay; rutin repo içi değişiklikler ticket yetkisiyle. [STANDARDS.md](STANDARDS.md) kabul kapıları.
-3. Delegasyon: [TEAM.md](TEAM.md), [MODEL_POLICY.md](MODEL_POLICY.md) ve [AGENT_SKILL_ROUTING.md](AGENT_SKILL_ROUTING.md) oku. Her rolün agents/<role>/AGENT.md sözleşmesini ve skill tetikleyicilerini kullan; Lead [agents/lead/AGENT.md](agents/lead/AGENT.md) ile uyumlu çalış. Yalnız bağımsız işler; .codex/agents rol adını kullan. [templates/TASK_PACKET.md](templates/TASK_PACKET.md) ile scope, base, check, bütçe ver. Aynı dosyada tek yazar; ajan başlatma mümkün değilse rolü kendin üstlen ve belirt.
+3. Delegasyon: [TEAM.md](TEAM.md), [MODEL_POLICY.md](MODEL_POLICY.md) ve [AGENT_SKILL_ROUTING.md](AGENT_SKILL_ROUTING.md) oku. Her rolün agents/<role>/AGENT.md sözleşmesini ve skill tetikleyicilerini kullan; Lead [agents/lead/AGENT.md](agents/lead/AGENT.md) ile uyumlu çalış. Yalnız bağımsız işler; Codex için .codex/agents rol ID, Antigravity için ROLE_SKILL_MAP.json antigravity_name alanını kullan. [templates/TASK_PACKET.md](templates/TASK_PACKET.md) ile scope, base, check, bütçe ver. Aynı dosyada tek yazar; ajan başlatma mümkün değilse rolü kendin üstlen ve belirt.
 4. Seçici bağlam: görev skill gerektirirse [SKILLS.md](SKILLS.md) ve `.agents/skills/<name>/SKILL.md` (native project skills); 0–3 ilgili skill/phase (gerekiyorsa 1–3); task packet’te seçili skill isimlerini ve gerekçesini belirt. Birincil havuz otomatik yüklenmez; koşullu havuz yalnız tetikleyici ve kapsam karşılandığında kullanılır. Engineering’de gerekçeli ek kullanım Lead kararına bağlı. Ajan sonuçta gerçekten kullanılan skill isimlerini ve kullanılamayan kontrolleri raporlar; gerekçesiz tüm katalogu yükleme. Yeni capability gap için $find-skills; UI referansı için $studio-design-resources; reçete için $studio-development-workflows; harici araç için [MCP_REGISTRY.md](MCP_REGISTRY.md); UI için [DESIGN_RESOURCES.md](DESIGN_RESOURCES.md) ve mevcut DESIGN.md. Yeni teknoloji için resmi docs/Context7; bulunamayan skill/araç çalıştırılmış sayılmaz.
 5. Uygula ve doğrula: mevcut test conventions; küçük dilimler; uygun test/lint/build/browser. Lead acceptance ve diff'i kontrol eder; gerçek test/evidence, kalan risk, preview ve next action raporlanır. Başarısız veya erişilemeyen testleri açıkça belirt.
 6. Kararı [DECISION_LOG.md](DECISION_LOG.md), değerlendirmeyi [EVALUATION.md](EVALUATION.md) ile güncelle (repo write scope uygunsa); [templates/HANDOFF.md](templates/HANDOFF.md) ile sonraki oturuma aktar.
@@ -17,10 +19,15 @@ Cloud-first; GitHub canonical code, task links and branch; ChatGPT/Codex/Antigra
 ## Lead workflow selection
 Lead may choose `$superpowers` as a conditional skill, as documented in agents/lead/AGENT.md and AGENT_SKILL_ROUTING.md. Use the matching reference for planning, authorized delegation, debugging, TDD, review or verification where helpful. Do not run a duplicate full Matt Pocock workflow in the same phase. Existing task scope, model/skill budget and approval boundaries apply.
 
+## Platform adapter (v1.4.1)
+Codex birincil; Antigravity ikinci cloud çalışma ortamıdır. Aktif platformu ve runtime'ı preflight'ta belirle; iki platformun ajan veya model konfigürasyonlarını birbirine uygulama. Antigravity ise ANTIGRAVITY_MODEL_POLICY.md ve ANTIGRAVITY_SETUP.md geçerlidir. Native .agents/agents/ Markdown tanımları ile iş paketlerini bağımsız uzmanlara aktar; mevcut istemcide görünmüyorsa aynı görev sözleşmesini kullanarak sıralı çalış ve gerçek delegasyon olmadığını bildir. /skill-name Antigravity'de, $skill-name Codex'te seçici çağrı gösterimidir; dosyadan doğrula. Birincil Lead rolünü seç veya ana ajan olarak agents/lead/AGENT.md ile çalış; Lead'i kendisine alt ajan olarak başlatma. Oturum ve model seçimi kullanıcı/istemci tarafından doğrulanır. Global skill kopyası yaratma. Platformlar arası iş devrinde CROSS_PLATFORM_HANDOFF.md uygula. Paket validator yalnız kurulum snapshot'ında çalışır; ürün kodu geliştirilirken gerçek testleri çalıştır.
+
+For explicitly Apple/HIG-related work, choose $apple-design via role routing; no default Apple style and no duplicate full audit.
+
 ---
 
 # Web Development Studio — Team
-Lead (root) GPT-6.3 Astra (Fast/Standard medium; Engineering high; critical xhigh); Derin Product Owner. Lead owns integration and release decision.
+Lead (root) GPT-6.3 Astra (Fast/Standard medium; Engineering high; critical xhigh); Derin Product Owner. Lead owns integration and release decision. Codex model sütunu aşağıdadır; Antigravity model eşleştirmesi ANTIGRAVITY_MODEL_POLICY.md.
 | Role ID | Rol | Model / effort | Sorumluluk ve teslim |
 | --- | --- | --- | --- |
 | ui_ux_designer | UI/UX Designer | gpt-6.1-terra / medium | Design direction, reference research, design tokens, flows and accessible states; deliver DESIGN.md or written design proposal, responsive states and asset provenance. Do not copy proprietary designs. Read DESIGN_RESOURCES.md and SKILLS.md; use Figma/Refero if available. Never implement unless scoped. |
@@ -33,11 +40,12 @@ Lead (root) GPT-6.3 Astra (Fast/Standard medium; Engineering high; critical xhig
 Every role receives TASK_PACKET.md fields; do not open child agents. Lead checks independent review before elevated release. See MODEL_POLICY.md.
 
 ## Role contracts and skill policy
-Every role has a dedicated `agents/<role_id>/AGENT.md`. Exact primary/conditional pools and triggers are in [AGENT_SKILL_ROUTING.md](AGENT_SKILL_ROUTING.md); each executable Codex custom-agent configuration mirrors its own pools. Lead/root contract is [agents/lead/AGENT.md](agents/lead/AGENT.md), not an extra spawned agent. Assign only matching skills in TASK_PACKET.md.
+Every role has a dedicated `agents/<role_id>/AGENT.md`. Exact primary/conditional pools and triggers are in [AGENT_SKILL_ROUTING.md](AGENT_SKILL_ROUTING.md); each executable Codex and Antigravity custom-agent configuration mirrors its own pools. Lead/root contract is [agents/lead/AGENT.md](agents/lead/AGENT.md), not an extra spawned agent. Assign only matching skills in TASK_PACKET.md.
 
 ---
 
 # MODEL_POLICY — Model ve token yönetimi
+Bu bölüm Codex içindir; Antigravity için [ANTIGRAVITY_MODEL_POLICY.md](ANTIGRAVITY_MODEL_POLICY.md) geçerlidir. Platformlar arası model isimleri eşdeğer kabul edilmez.
 **Ana oturum (Lead):** GPT-6.3 Astra; Fast ve Standard Track: medium, Engineering Track: high, kritik mühendislik/mimari problemleri: xhigh. Varsayılan .codex/config.toml Astra medium'dur. Track seçimi reasoning ayarını kendiliğinden değiştirmez: çalıştırmadan önce kullanıcı/istemci üzerinden uygun effort seçilir; mevcut oturumda mümkün değilse Lead handoff ve önerilen ayarı bildirir. XHigh yalnızca somut karmaşıklık, kritik risk veya tekrarlanan başarısızlıkla gerekçelendirilir.
  
 | Track | Lead | Reasoning | Eşzamanlı uzman |
@@ -58,29 +66,43 @@ Kaynak: https://learn.chatgpt.com/docs/models ; https://learn.chatgpt.com/docs/a
 
 ---
 
-# STANDARDS — Mühendislik kabul kriterleri
-## Zorunlu
-- Repo talimatları, package/lock ve mevcut mimariyi oku; seçilen stack'e uy. Yeni bağımlılık için gerekçe, lisans, güvenlik ve sürüm uyumluluğu kontrolü. Mevcut kodu ikinci bir standarda zorla taşıma.
-- Scope dışı refactor, secrets, production verisi ve kişisel veri işleme yok. Token/key loglama, commit etme veya chat'e yapıştırma yok. .env.example yalnızca dummy değerler.
-- Yetkilendirme server-side; tenant isolation, least privilege, input validation, hata yönetimi. Veritabanında migration + rollback planı; RLS gerekiyorsa kullanıcılar/roller arası negatif test.
-- Teslimde değişen dosyaları, kabul kriteri eşlemesini, gerçek test komutlarını ve sonuçlarını bildir. Uygun kontroller: lint/typecheck/unit/integration/build/E2E. Çalıştırılamayanı BLOCKED/N/A ve gerekçesiyle işaretle. Testi geçmediği halde geçti deme.
-- UI: mobil/masaüstü, klavye, focus, kontrast, reduced-motion, yükleniyor/boş/hata/başarı durumları, gerçekçi içerik, konsol hatası ve ağ başarısızlığı kontrolü. WCAG uyumu ancak gerçek denetimle iddia edilir.
-- Görsel: referanslardan üst düzey ilkeleri al; üçüncü taraf arayüzü veya assets kopyalama. Lisans ve kaynak kaydı. Sahte müşteri/logolar, sahte metrikler yok.
-- Performance: ölçüm ortamı, cihaz, viewport, baseline ve sonuç; Lighthouse/gerçek tarayıcı mümkünse. LCP/CLS/INP hedefleri projeye özel; lab verisini gerçek kullanıcı verisi diye sunma. Kullanıcının donanımı nedeniyle cloud test öncelikli.
-- CI ve deployment: önce preview/staging; branch protection ve smoke test; production publish, merge, irreversible migration, ücretli kaynak ve erişim değişikliği ayrı açık onay ister.
-- Git: kod tek kaynak repo; branch/task ID; anlamlı küçük commit öner; kullanıcı yetki vermeden push/merge/deploy etme. Mevcut değişiklikleri koru, git reset/force-push/destructive cleanup yok.
-## Tamamlandı tanımı
-Acceptance criteria kanıtlı; uygulanabilir kontroller başarılı; açık P0/P1 engel yok; Lead diff ve testleri gözden geçirdi; riskler ve sonraki adım açık. Gerekiyorsa preview bağlantısı ve görüntüler. Aksi halde PARTIAL/BLOCKED.
+# Antigravity — Model ve kredi politikası
+Codex primary; Antigravity secondary. Ana ajan için model seçicisinde erişilebilir Pro seviyesini seç. Native agent model alanı pro/flash/inherit sınıflarıdır; kesin model sürümü ve düşünme seçenekleri istemci/plan tarafından belirlenir. Codex medium/high/xhigh parametrelerini Antigravity YAML'ına yazma.
+| Track | Lead hedefi | Düşünme hedefi (desteklenirse) | Eşzamanlı uzman |
+| --- | --- | --- | --- |
+| Fast | Pro | Medium/normal | 0–1 |
+| Standard | Pro | Medium/normal | 0–3 |
+| Engineering | Pro | High/deep | En fazla 3 |
+| Critical | Pro | Mevcut en derin uygun seviye, gerekçeli | En fazla 3 |
+Medium seçeneği yoksa normal varsayılanı kullan; gerçek ayarı raporla, eşdeğer olduğunu iddia etme. Track seçimi model/effort ayarını otomatik değiştirmez.
+
+## Native rol eşleştirmesi
+| Role ID | Native agent name | Tier |
+| --- | --- | --- |
+| lead | lead | pro |
+| ui_ux_designer | ui-ux-designer | flash |
+| frontend_developer | frontend-developer | flash |
+| backend_developer | backend-developer | flash |
+| motion_designer | motion-designer | flash |
+| qa_engineer | qa-engineer | flash |
+| seo_performance | seo-performance | flash |
+
+- Lead tek entegratör; bağımsız iş yoksa subagent yok. En fazla üç paralel uzman politika sınırıdır, platform ayarı olduğu varsayılmaz.
+- Flash uzman bir kez daraltılmış brief ile yeniden denenebilir; kritik mimari, güvenlik, karmaşık algoritma veya tekrar eden hata halinde Lead Pro düzeyinde kendisi inceleyebilir veya mevcut istemcinin desteklediği geçici Pro uzmanı kullanabilir. Kalıcı ajan ayarını sessizce değiştirme.
+- Her worker: yalnız ilgili görev paketi, base SHA, dosya sahipliği, 0–3 ilgili skill, kabul kriteri, test ve bütçe. Alt ajan başka ajan başlatmaz. Gerçek kullanımı /usage veya istemci göstergelerinden kontrol et; erişilemiyorsa N/A.
+- Native rol çağrısı / model seçimi desteklenmiyorsa sıralı role-based fallback ve gerçek model raporu. Model veya MCP erişimi varmış gibi raporlama yapma.
+- Ücretli kapasite, dış servis, gizli veri, deploy ve yetki değişiklikleri ayrı açık onay gerektirir. Kredi tüketimi garanti edilmez.
+Sources: https://antigravity.google/docs/subagents/ ; https://antigravity.google/docs/remote-agents/
 
 ---
 
 # WORKFLOWS — Çalıştırılabilir geliştirme reçeteleri
 Ortak adımlar: intake → preflight (repo/branch/stack/tools/risks) → track seç → acceptance criteria → scope/task packet → implement/test → independent review (gerekliyse) → Lead integration → release gate → handoff.
-## Fast Track (ufak değişiklik / düşük risk) — Astra medium
+## Fast Track (ufak değişiklik / düşük risk) — Codex Astra medium / Antigravity Pro normal
 Lead: brief ve kabul kriterleri (1–5 maddelik), doğrudan değişiklik; ihtiyaç varsa bir worker. Hedefli test ve smoke evidence. Teslim: diff/sonuç/eksik test. Scope büyürse Standard.
-## Standard Track (MVP, kurumsal site, özellik) — Astra medium
+## Standard Track (MVP, kurumsal site, özellik) — Codex Astra medium / Antigravity Pro normal
 Grill Me/Grill with Docs → PRD/spec → UI & teknik yaklaşım → user approval of material decisions → To Tickets → parallel independent slices → TDD/implementation → QA → Lead review → preview. Her bağımsız slice end-to-end doğrulanabilir.
-## Engineering Track (auth, prod data, AI agency, karmaşık simülasyon, SaaS) — Astra high; kritik problemler xhigh
+## Engineering Track (auth, prod data, AI agency, karmaşık simülasyon, SaaS) — Codex Astra high/xhigh / Antigravity Pro deep when supported
 Standard + threat model, ADR, data contracts, integration/negative tests, migration plan, observability, performance evidence, rollback and release checklist. Ücretli/prod/critical gate durdur ve onay iste.
 ## Recipes
 | Recipe | Trigger | Steps / skills / MCP | Exit evidence |
@@ -105,11 +127,32 @@ Invoke $studio-development-workflows for a scoped feature; $studio-design-resour
 ## Role skill selection gate
 Before each phase Lead consults AGENT_SKILL_ROUTING.md, sets the actual selected skill names and triggers in TASK_PACKET.md, and avoids redundant skill stacks. For new UI use frontend-design or the targeted Taste/frontend engineering route; for refinement choose impeccable or Emil as appropriate; for authorized sensitive diffs use differential-review; for public-site QA/audit use audit-website with available tools. Record actual usage in EVALUATION.md and verify rather than assume.
 
+Platform adapter: follow the active platform model policy and report actual runtime/model. No mandatory duplicate skill workflow.
+
+Apple/HIG review recipe: confirm platform/brief → select $apple-design → targeted original UI audit (hierarchy, controls, typography, contrast, states, motion) → scoped recommendations → preview/keyboard/contrast evidence; no duplicate full design audit.
+
 ---
 
-# SKILLS — Native Codex integration v1.3
-Each listed **bundled** skill has a real .agents/skills/<name>/SKILL.md plus selected supporting files. Codex discovers repo skills; explicitly use $skill-name or read the project file when name duplicates a user/global skill. Only activate 1–3 relevant skills per task phase (more only for justified Engineering work); avoid redundant planning, design or motion stacks. Do not preload every SKILL.md or supporting file. See SKILL_LOCK.json for provenance and file checksums, and run scripts/validate_studio.py for integrity. Installation here is project-local; not a live ChatGPT Project/custom-agent or global install.
+# STANDARDS — Mühendislik kabul kriterleri
+## Zorunlu
+- Repo talimatları, package/lock ve mevcut mimariyi oku; seçilen stack'e uy. Yeni bağımlılık için gerekçe, lisans, güvenlik ve sürüm uyumluluğu kontrolü. Mevcut kodu ikinci bir standarda zorla taşıma.
+- Scope dışı refactor, secrets, production verisi ve kişisel veri işleme yok. Token/key loglama, commit etme veya chat'e yapıştırma yok. .env.example yalnızca dummy değerler.
+- Yetkilendirme server-side; tenant isolation, least privilege, input validation, hata yönetimi. Veritabanında migration + rollback planı; RLS gerekiyorsa kullanıcılar/roller arası negatif test.
+- Teslimde değişen dosyaları, kabul kriteri eşlemesini, gerçek test komutlarını ve sonuçlarını bildir. Uygun kontroller: lint/typecheck/unit/integration/build/E2E. Çalıştırılamayanı BLOCKED/N/A ve gerekçesiyle işaretle. Testi geçmediği halde geçti deme.
+- UI: mobil/masaüstü, klavye, focus, kontrast, reduced-motion, yükleniyor/boş/hata/başarı durumları, gerçekçi içerik, konsol hatası ve ağ başarısızlığı kontrolü. WCAG uyumu ancak gerçek denetimle iddia edilir.
+- Görsel: referanslardan üst düzey ilkeleri al; üçüncü taraf arayüzü veya assets kopyalama. Lisans ve kaynak kaydı. Sahte müşteri/logolar, sahte metrikler yok.
+- Performance: ölçüm ortamı, cihaz, viewport, baseline ve sonuç; Lighthouse/gerçek tarayıcı mümkünse. LCP/CLS/INP hedefleri projeye özel; lab verisini gerçek kullanıcı verisi diye sunma. Kullanıcının donanımı nedeniyle cloud test öncelikli.
+- CI ve deployment: önce preview/staging; branch protection ve smoke test; production publish, merge, irreversible migration, ücretli kaynak ve erişim değişikliği ayrı açık onay ister.
+- Git: kod tek kaynak repo; branch/task ID; anlamlı küçük commit öner; kullanıcı yetki vermeden push/merge/deploy etme. Mevcut değişiklikleri koru, git reset/force-push/destructive cleanup yok.
+## Tamamlandı tanımı
+Acceptance criteria kanıtlı; uygulanabilir kontroller başarılı; açık P0/P1 engel yok; Lead diff ve testleri gözden geçirdi; riskler ve sonraki adım açık. Gerekiyorsa preview bağlantısı ve görüntüler. Aksi halde PARTIAL/BLOCKED.
+
+---
+
+# SKILLS — Native cross-platform integration v1.4.1
+Each listed **bundled** skill has a real .agents/skills/<name>/SKILL.md plus selected supporting files. Codex and Antigravity discover repo skills; explicitly use $skill-name (Codex) or /skill-name (Antigravity) or read the project file when name duplicates a user/global skill. Only activate 1–3 relevant skills per task phase (more only for justified Engineering work); avoid redundant planning, design or motion stacks. Do not preload every SKILL.md or supporting file. See SKILL_LOCK.json for provenance and file checksums, and run scripts/validate_studio.py for integrity. Installation here is project-local; not a live ChatGPT Project/custom-agent or global install.
 ## Bundled (actual native project files)
+- `$apple-design` — MIT plugin variant; Apple/HIG UX review, platform conventions, accessibility and Liquid Glass; no Apple full-text HIG bundle.
 - `$ai-seo` — verified upstream/plugin adaptation
 - `$animate` — verified upstream/plugin adaptation
 - `$api-design-principles` — existing user skill / studio workflow
@@ -207,20 +250,22 @@ Role routing: Lead/PM Core; designer UI; frontend UI + Quality; backend Backend 
 
 Lead v1.3.1 routing: `$superpowers` is an explicit conditional skill in both studios. See the Lead role contract and routing map for selection logic.
 
+Original v1.3.1 skill snapshots remain byte-for-byte; apple-design is added in v1.4.1. A skill may document tool-specific functionality; check actual tool access and adapt safely, never claim unavailable checks succeeded.
+
 ---
 
-# Agent skill routing — v1.3.1
+# Agent skill routing — v1.4.1
 Primary = preferred eligible pool, never mandatory bulk load. Conditional = activate only on matching trigger and authorized scope. Default budget 0–3 skills per phase (1–3 if needed); choose the narrowest workflow, no duplicate stacks. Lead may authorize more only for justified Engineering work. Skill instructions do not grant new permissions.
-Lead selects skills by actual task, not all assigned skills. Each agent has its own Markdown contract; Codex custom-agent TOML mirrors the same primary and conditional pool. New skills are project-local snapshots, not independently activated in ChatGPT Projects.
+Lead selects skills by actual task, not all assigned skills. Each agent has its own Markdown contract; Codex TOML and Antigravity Markdown mirror the same primary and conditional pool. New skills are project-local snapshots, not independently activated in ChatGPT Projects.
 ## Role map
 | Role | Primary pool | Conditional pool | AGENT.md |
 | --- | --- | --- | --- |
 | lead | `$studio-development-workflows`, `$plan-skill`, `$to-spec` | `$grill-me`, `$grill-with-docs`, `$to-tickets`, `$find-skills`, `$handoff`, `$retro`, `$code-review`, `$superpowers` | [Role contract](agents/lead/AGENT.md) |
-| ui_ux_designer | `$studio-design-resources`, `$frontend-design`, `$frontend-ui-engineering` | `$design-taste-frontend`, `$impeccable`, `$emil-design-eng`, `$better-icons`, `$shadcn`, `$web-design-guidelines`, `$prototype`, `$build-awwwards-quality-sites`, `$superdesign` | [Role contract](agents/ui_ux_designer/AGENT.md) |
-| frontend_developer | `$frontend-ui-engineering`, `$webapp-testing`, `$web-design-guidelines` | `$frontend-design`, `$impeccable`, `$vercel-react-best-practices`, `$shadcn`, `$studio-design-resources`, `$emil-design-eng`, `$animate`, `$gsap-react`, `$tdd`, `$diagnosing-bugs`, `$audit-website` | [Role contract](agents/frontend_developer/AGENT.md) |
+| ui_ux_designer | `$studio-design-resources`, `$frontend-design`, `$frontend-ui-engineering` | `$design-taste-frontend`, `$impeccable`, `$emil-design-eng`, `$better-icons`, `$shadcn`, `$web-design-guidelines`, `$prototype`, `$build-awwwards-quality-sites`, `$superdesign`, `$apple-design` | [Role contract](agents/ui_ux_designer/AGENT.md) |
+| frontend_developer | `$frontend-ui-engineering`, `$webapp-testing`, `$web-design-guidelines` | `$frontend-design`, `$impeccable`, `$vercel-react-best-practices`, `$shadcn`, `$studio-design-resources`, `$emil-design-eng`, `$animate`, `$gsap-react`, `$tdd`, `$diagnosing-bugs`, `$audit-website`, `$apple-design` | [Role contract](agents/frontend_developer/AGENT.md) |
 | backend_developer | `$studio-cloud-backend`, `$api-design-principles`, `$security-best-practices` | `$supabase-development`, `$supabase-postgres-best-practices`, `$tdd`, `$diagnosing-bugs`, `$differential-review` | [Role contract](agents/backend_developer/AGENT.md) |
-| motion_designer | `$animate`, `$gsap-core`, `$react-three-fiber` | `$gsap-react`, `$gsap-timeline`, `$gsap-scrolltrigger`, `$gsap-performance`, `$impeccable`, `$emil-design-eng`, `$webapp-testing`, `$shadergradient`, `$liquid-glass-js`, `$liquid-logo` | [Role contract](agents/motion_designer/AGENT.md) |
-| qa_engineer | `$webapp-testing`, `$code-review`, `$security-best-practices` | `$tdd`, `$diagnosing-bugs`, `$differential-review`, `$audit-website`, `$web-design-guidelines`, `$impeccable` | [Role contract](agents/qa_engineer/AGENT.md) |
+| motion_designer | `$animate`, `$gsap-core`, `$react-three-fiber` | `$gsap-react`, `$gsap-timeline`, `$gsap-scrolltrigger`, `$gsap-performance`, `$impeccable`, `$emil-design-eng`, `$webapp-testing`, `$shadergradient`, `$liquid-glass-js`, `$liquid-logo`, `$apple-design` | [Role contract](agents/motion_designer/AGENT.md) |
+| qa_engineer | `$webapp-testing`, `$code-review`, `$security-best-practices` | `$tdd`, `$diagnosing-bugs`, `$differential-review`, `$audit-website`, `$web-design-guidelines`, `$impeccable`, `$apple-design` | [Role contract](agents/qa_engineer/AGENT.md) |
 | seo_performance | `$seo-audit`, `$ai-seo`, `$audit-website` | `$web-design-guidelines`, `$webapp-testing`, `$research` | [Role contract](agents/seo_performance/AGENT.md) |
 
 ## Triggers and outputs (ChatGPT knowledge). The same rules are in each separate role file.
@@ -247,6 +292,7 @@ Deliver: Track, scoped task packets (selected skills + rationale), actual model/
 - `$web-design-guidelines`, `$prototype`: Check accessibility or validate a proposed flow respectively.
 - `$build-awwwards-quality-sites`: Only for explicitly ambitious marketing/portfolio design, with performance and accessibility.
 - `$superdesign`: Optional concept ideation when available; no extra visual pipeline by default.
+- `$apple-design`: Only for Apple/HIG-informed UX, native/cross-platform conventions, accessibility or Liquid Glass review; preserve original identity, verify current claims; choose instead of overlapping general design audit.
 Deliver: Original DESIGN.md, design tokens, flows, responsive/error states, asset provenance and design acceptance checks.
 
 ### frontend_developer — Frontend Developer / Engineer
@@ -258,6 +304,7 @@ Deliver: Original DESIGN.md, design tokens, flows, responsive/error states, asse
 - `$animate`, `$gsap-react`: Choose a single relevant animation workflow when motion is required.
 - `$tdd`, `$diagnosing-bugs`: Regression or reproducible bug, one workflow at a time.
 - `$audit-website`: For a website-quality or launch-readiness task; passive/authorized and no unapproved paid scanning.
+- `$apple-design`: Only for Apple/HIG-informed UX, native/cross-platform conventions, accessibility or Liquid Glass review; preserve original identity, verify current claims; choose instead of overlapping general design audit.
 Deliver: Scoped source changes, preview and tested interactions, build/typecheck evidence, actual skills used and risks.
 
 ### backend_developer — Backend Developer / Engineer
@@ -276,6 +323,7 @@ Deliver: Scoped API/domain/db change, examples, positive/negative authorization 
 - `$impeccable`, `$emil-design-eng`: Targeted motion critique or fine interaction details, not duplicate pipelines.
 - `$webapp-testing`: Verify fallback, reduced motion, screen sizes and controls.
 - `$shadergradient`, `$liquid-glass-js`, `$liquid-logo`: Only for explicitly requested specialized visual effects; select one, preserve fallback and avoid duplicate motion stacks.
+- `$apple-design`: Only for Apple/HIG-informed UX, native/cross-platform conventions, accessibility or Liquid Glass review; preserve original identity, verify current claims; choose instead of overlapping general design audit.
 Deliver: Storyboard or scoped animations, reduced-motion fallback and observed performance/browser evidence.
 
 ### qa_engineer — QA & Security / QA Engineer
@@ -286,6 +334,7 @@ Deliver: Storyboard or scoped animations, reduced-motion fallback and observed p
 - `$differential-review`: Authorized security-sensitive PR/commit/diff; evidence and remediation, no intrusive probes.
 - `$audit-website`: Website readiness or public-route quality checks; manual/available tools only if scanner absent.
 - `$web-design-guidelines`, `$impeccable`: Accessibility or visual quality checks, select only when relevant.
+- `$apple-design`: Only for Apple/HIG-informed UX, native/cross-platform conventions, accessibility or Liquid Glass review; preserve original identity, verify current claims; choose instead of overlapping general design audit.
 Deliver: Prioritized blockers with evidence (P0–P3), coverage limits, suggested remediation and retest results.
 
 ### seo_performance — SEO & Performance Specialist
@@ -299,6 +348,8 @@ Deliver: Prioritized SEO/GEO/performance findings, actual metrics or unknowns, r
 ## Discovery and constraints
 If no bundled skill fits, Lead uses `$find-skills` to verify actual source, license, scope and runtime compatibility, then obtains any required approval before integrating. Existing installed skills can be used if accessible and within scope. New CLI/MCP access, billable operations and broader permissions are not authorized by role assignment.
 Impeccable, Differential Review and Audit Website are portable adaptations. Native CLI/plugins/hosted MCP not installed; Anthropic Frontend Design preserves upstream skill body. Differential Review is defensive and read-only by default. The previously unaccepted improve-codebase-architecture skill is not included in v1.3.
+
+Antigravity native identifiers and model tiers are in ROLE_SKILL_MAP.json. All role skill references are eligible pools, never auto-preload. Use /skill-name if available or open the selected SKILL.md directly.
 
 ---
 
@@ -337,6 +388,9 @@ P0 common candidate; P1 if needed; P2 optional. No server in this table is autom
 
 ## AgenticSkills discovery integration
 Search https://agenticskills.io/mcp and https://registry.modelcontextprotocol.io/ only for a confirmed missing capability. For a named server, follow its publisher docs and confirm transport, actual read/write scopes, auth, costs, data transfer and installation source. Existing accessible connectors are preferred; example config is inactive. Workflow recipe mappings: Distinctive UI -> reference lookup (Inspo/Refero if available) plus browser; QA Loop -> browser/DevTools + GitHub; SaaS -> GitHub + selected dev DB/preview host + optional Sentry. These integrations are task routing, not an enabled remote MCP connection.
+
+## Antigravity connector setup
+Use the actual client Marketplace / MCP management surface; remote availability differs from local MCP. Prefer approved built-in browser for preview and authorized GitHub resource connection. Do not import Codex TOML or secrets into Antigravity. Enable only required servers, confirm actual tools/read scope with a harmless test, record result and revoke path. No MCP installed or authenticated by this bundle. Official: https://antigravity.google/docs/remote-agents/ and https://antigravity.google/docs/mcp/ .
 
 ---
 
@@ -388,6 +442,9 @@ Additional resources: Inspo (https://inspomcp.dev/), Figma (https://www.figma.co
 ## Active Studio routing
 Use $studio-design-resources for selecting resources by role and brief. Use the entire table as an index only; open 2–4 relevant sources, not all 38. For each selected source log URL, license/terms check where applicable, and the original design decision. See $shadcn, $emil-design-eng, $animate, $design-taste-frontend or $frontend-ui-engineering for implementation and review. Component packages and premium libraries are not installed by this registry. Each specific URL, library license, and available plan must be verified when used.
 
+## Apple Design skill
+Use `$apple-design` when the brief calls for HIG-informed native/cross-platform UX, accessibility or restrained Liquid Glass. Reference current Apple documentation as needed; never copy proprietary UI assets. Choose it instead of overlapping audit skills, not as a default visual style.
+
 ---
 
 # Decision log
@@ -413,6 +470,12 @@ D13 | 2026-12-21 | Role-level primary / conditional skill contracts and four add
 
 D14 | 2026-12-21 | Superpowers explicitly routed to Lead as conditional alternative | Approved — user requested final correction | Choose only needed playbook and avoid duplicated full Matt Pocock methodology.
 
+## v1.4.0 migration
+- User requested Antigravity equivalents of both studios. Implementation choice: dual-platform package with intact Codex native configuration, shared skills, Antigravity native role adapters and separate model policy. No live remote test yet; no repo push from this build.
+
+## v1.4.1
+- User requested apple-design integration. Added MIT plugin bundle at pinned commit eb3fb3a0dccdd957c53a48a28c258cd9163d942b; Apple-owned full HIG texts excluded. Conditional routing for UI, frontend, QA and motion. Original plugins and model tiers preserved; runtime test pending.
+
 ---
 
 # Evaluation — Evidence and iteration
@@ -422,4 +485,37 @@ Score only observed evidence (0–2 each): spec fidelity, functional tests, code
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | No run yet | — | — | N/A | — | N/A | — | — | — | NOT RUN | — |
 After 3–5 real tasks compare single-agent vs delegated outcomes (similar scope): acceptance/defects, elapsed time, measured usage and rework. Keep delegation only if benefit justifies overhead; sample is descriptive, not proof.
-Role-routing offline validation checks each referenced bundled skill, role contract and TOML pool. It is not a runtime model/subagent/MCP test. For pilot runs capture real skill usage, missed triggers, model/effort and test evidence; optimize only after observed measurements.
+Role-routing offline validation checks each referenced bundled skill, role contract, Codex TOML pool and Antigravity native role metadata. It is not a runtime model/subagent/MCP test. For pilot runs capture real skill usage, missed triggers, model/effort and test evidence; optimize only after observed measurements.
+
+For each pilot record platform, cloud/local, actual model tier, selected vs used skills, native subagent discovery/invocation evidence, and skipped tools. Separate offline integrity from live integration.
+
+---
+
+# Cross-platform handoff — Codex / Antigravity
+GitHub repository and commit SHA are shared source of truth. No automatic inter-agent message bridge is assumed.
+1. Lead assigns task ID, owner and explicit non-overlapping write paths in templates/TASK_PACKET.md. Record base SHA and branch. Use separate branches/worktrees per platform/session; no concurrent edits to same path.
+2. Outgoing agent runs checks, reports actual model/skills/tools and completes templates/HANDOFF.md. Include target platform, commit SHA/diff, PR link if available, decisions, test evidence, failed/skipped checks, blockers and next action. No credentials.
+3. Only authorized commit/push; no force push or automatic merge. If not authorized, transfer diff or artifact and report commit pending.
+4. Incoming agent checks repo/branch/base SHA, fetches authorized changes, compares diff and acceptance criteria, acknowledges ownership before edits. Stop on stale base/conflict. Read role contract and active platform model policy.
+5. Lead reviews integration, tests and release gates. Close owner assignment and log decisions/evaluation. Production changes and paid provisioning require separate approval.
+
+---
+
+# Web Development Studio — Antigravity setup v1.4.1
+## Scope
+Portable dual-platform starter kit. Contains 7 role contracts, 7 native Antigravity Markdown agents (Lead + workers), original Codex config and 49 packaged skills. No duplicated skill tree, MCP credentials or application dependencies are installed.
+## Existing GitHub repo (recommended)
+1. Create a review branch from current main. Extract this ZIP preserving dot folders. Merge files into repo root, not a nested folder. For a clean v1.3.1 template, replace the package files with the v1.4.1 versions; inspect diff and any user-specific changes before merge. For a product repo, merge selectively and do not overwrite product instructions or logs. Never delete .codex.
+2. On pristine template branch run: `python3 scripts/validate_studio.py` (Python 3.11+). It verifies this exact snapshot, not an evolving application. Check diff, then authorized PR/merge; refresh published Codex environment if necessary. Use Git (not browser bulk upload) to preserve dot directories. 
+3. In updated Antigravity App select Remote, New Project, Add Resource, GitHub; authorize and select the target private repository. Choose project, check out intended branch, confirm actual commit. If Remote unavailable, don't silently run a local heavy workload; update client/check account entitlement.
+4. Verify AGENTS.md and workspace skills / native agents are discovered. Select Lead or use main agent with Lead contract. Choose accessible Pro model; do not assume the frontmatter overrides primary model picker. Use /agents or customization panel where available. Verify role discovery and a harmless subagent call; if unsupported use sequential role instructions.
+5. No project dependencies yet. Use /env-setup when developing a real app (where available); do not configure generic startup or blanket install scripts. Use actual app's lockfile/runtime and relevant preview. 
+6. Review Plugins / MCP only for a task need. No automatic auth; remote network secrets via approved UI, never commit credentials. Use project-scoped access and verify read-only capability first.
+## First prompt (read-only)
+Read AGENTS.md and ANTIGRAVITY_MODEL_POLICY.md. Confirm Remote runtime, repository and branch. Run python3 scripts/validate_studio.py only in the pristine template. Inspect actual native skills and custom agent discovery; report actual model and tier. Invoke one read-only Flash specialist for an independent scoped check if supported and report actual invocation/model evidence; otherwise report unsupported and use role fallback. Do not modify files, install packages, push or deploy. Separate offline pass from live model, agents, skills, and MCP checks.
+## Official references
+- https://antigravity.google/docs/remote-agents/
+- https://antigravity.google/docs/skills/
+- https://antigravity.google/docs/rules/
+- https://antigravity.google/docs/subagents/
+- https://antigravity.google/docs/mcp/

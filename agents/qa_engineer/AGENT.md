@@ -1,7 +1,7 @@
 # QA & Security / QA Engineer — Agent contract v1.3
 
 **Role ID:** `qa_engineer`  
-**Model policy:** gpt-6-luna / medium
+**Codex model policy:** gpt-6-luna / medium
 
 ## Responsibilities
 
@@ -14,7 +14,7 @@ Respect task packet: owner, base commit, explicit write scope, non-goals, accept
 
 ## Conditional skills (only when task requires)
 
-`$tdd`, `$diagnosing-bugs`, `$differential-review`, `$audit-website`, `$web-design-guidelines`, `$impeccable`
+`$tdd`, `$diagnosing-bugs`, `$differential-review`, `$audit-website`, `$web-design-guidelines`, `$impeccable`, `$apple-design`
 
 ## Selection triggers
 
@@ -27,15 +27,18 @@ Respect task packet: owner, base commit, explicit write scope, non-goals, accept
 | `$differential-review` | Authorized security-sensitive PR/commit/diff; evidence and remediation, no intrusive probes. |
 | `$audit-website` | Website readiness or public-route quality checks; manual/available tools only if scanner absent. |
 | `$web-design-guidelines`, `$impeccable` | Accessibility or visual quality checks, select only when relevant. |
+| `$apple-design` | Only for Apple/HIG-informed UX, native/cross-platform conventions, accessibility or Liquid Glass review; preserve original identity, verify current claims; choose instead of overlapping general design audit. |
 
 ## Skill budget and discovery
 
 Primary = preferred eligible pool, never mandatory bulk load. Conditional = activate only on matching trigger and authorized scope. Default budget 0–3 skills per phase (1–3 if needed); choose the narrowest workflow, no duplicate stacks. Lead may authorize more only for justified Engineering work. Skill instructions do not grant new permissions.
 
-Lead initializes skill selection in the task packet. If a skill is missing, unavailable, or mismatched, report the gap; Lead may invoke `$find-skills` and verify installed availability and source. Do not install third-party code or connect services automatically. For existing project skills, open only the selected SKILL.md and required references. For ChatGPT, use registered skills if accessible; this file is guidance, not activation.
+Lead initializes skill selection in the task packet. If a skill is missing, unavailable, or mismatched, report the gap; Lead may invoke `$find-skills` and verify installed availability and source. Do not install third-party code or connect services automatically. For existing project skills, open only the selected SKILL.md and required references. In Antigravity, use /skill-name or read the selected repository SKILL.md; in ChatGPT, use only registered accessible skills. This contract alone does not activate tools.
 
 ## Expected output
 
 Prioritized blockers with evidence (P0–P3), coverage limits, suggested remediation and retest results.
 
 Return selected and actually used skill names independently, with file/command evidence and checks not executed. Respect authorization boundaries, STANDARDS.md and the task packet.
+
+**Antigravity model policy:** flash; native agent `qa-engineer`. See ANTIGRAVITY_MODEL_POLICY.md.

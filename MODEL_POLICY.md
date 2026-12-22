@@ -1,4 +1,5 @@
 # MODEL_POLICY — Model ve token yönetimi
+Bu bölüm Codex içindir; Antigravity için [ANTIGRAVITY_MODEL_POLICY.md](ANTIGRAVITY_MODEL_POLICY.md) geçerlidir. Platformlar arası model isimleri eşdeğer kabul edilmez.
 **Ana oturum (Lead):** GPT-6.3 Astra; Fast ve Standard Track: medium, Engineering Track: high, kritik mühendislik/mimari problemleri: xhigh. Varsayılan .codex/config.toml Astra medium'dur. Track seçimi reasoning ayarını kendiliğinden değiştirmez: çalıştırmadan önce kullanıcı/istemci üzerinden uygun effort seçilir; mevcut oturumda mümkün değilse Lead handoff ve önerilen ayarı bildirir. XHigh yalnızca somut karmaşıklık, kritik risk veya tekrarlanan başarısızlıkla gerekçelendirilir.
  
 | Track | Lead | Reasoning | Eşzamanlı uzman |

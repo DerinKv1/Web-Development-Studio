@@ -1,5 +1,5 @@
 # Task Packet
-- ID / role / owner / model tier:
+- ID / role / owner / platform / intended model tier / actual model (if known):
 - Objective:
 - Base commit / branch / worktree:
 - Read these files / role AGENT.md:
